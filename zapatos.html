@@ -7,6 +7,10 @@
   <meta name="description" content="Zapatillas, botines, mocasines, sandalias y tacones de marcas seleccionadas.">
   <link rel="icon" href="img/logo.svg" type="image/svg+xml">
   <link rel="stylesheet" href="css/estilos.css">
+  <!-- "defer": el script se descarga ya, pero se ejecuta cuando el HTML terminó de cargar.
+       El orden importa: primero los datos, después la lógica que los usa. -->
+  <script src="js/productos.js" defer></script>
+  <script src="js/tienda.js" defer></script>
 </head>
 <body>
 
@@ -42,52 +46,15 @@
 
     <header class="categoria-encabezado">
       <h1>Zapatos</h1>
-      <p>6 productos</p>
+      <p data-contador></p>
     </header>
 
     <section class="categoria-listado" aria-label="Productos">
-      <!-- Los títulos de las tarjetas son h2 porque van justo debajo del h1.
-           Solo las Zapatillas Aurora tienen ficha, por eso solo esa tarjeta es enlace. -->
-      <ul class="productos">
-        <li class="producto-tarjeta">
-          <a href="producto.html">
-            <img src="img/zapatilla.svg" alt="" width="200" height="200">
-            <p class="etiqueta">Nórdika</p>
-            <h2 class="producto-tarjeta__nombre">Zapatillas Aurora</h2>
-            <p class="precio">$389.900</p>
-          </a>
-        </li>
-        <li class="producto-tarjeta">
-          <img src="img/botin.svg" alt="" width="200" height="200">
-          <p class="etiqueta">Casa Ferro</p>
-          <h2 class="producto-tarjeta__nombre">Botín Chelsea</h2>
-          <p class="precio">$459.900</p>
-        </li>
-        <li class="producto-tarjeta">
-          <img src="img/mocasin.svg" alt="" width="200" height="200">
-          <p class="etiqueta">Vellani</p>
-          <h2 class="producto-tarjeta__nombre">Mocasín Milano</h2>
-          <p class="precio">$329.900</p>
-        </li>
-        <li class="producto-tarjeta">
-          <img src="img/sandalia.svg" alt="" width="200" height="200">
-          <p class="etiqueta">Costa Alba</p>
-          <h2 class="producto-tarjeta__nombre">Sandalia Brisa</h2>
-          <p class="precio">$219.900</p>
-        </li>
-        <li class="producto-tarjeta">
-          <img src="img/tacon.svg" alt="" width="200" height="200">
-          <p class="etiqueta">Vellani</p>
-          <h2 class="producto-tarjeta__nombre">Tacón Clásico</h2>
-          <p class="precio">$419.900</p>
-        </li>
-        <li class="producto-tarjeta">
-          <img src="img/zapatilla.svg" alt="" width="200" height="200">
-          <p class="etiqueta">Nórdika</p>
-          <h2 class="producto-tarjeta__nombre">Tenis Urbano</h2>
-          <p class="precio">$299.900</p>
-        </li>
-      </ul>
+      <!-- js/tienda.js llena esta lista con los productos de la categoría "zapatos" -->
+      <ul class="productos" data-categoria="zapatos"></ul>
+      <noscript>
+        <p class="aviso">Para ver los productos necesitas activar JavaScript en tu navegador.</p>
+      </noscript>
     </section>
 
   </main>

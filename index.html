@@ -8,6 +8,10 @@
   <meta name="description" content="Tienda multimarca de ropa, zapatos y accesorios seleccionados.">
   <link rel="icon" href="img/logo.svg" type="image/svg+xml">
   <link rel="stylesheet" href="css/estilos.css">
+  <!-- "defer": el script se descarga ya, pero se ejecuta cuando el HTML terminó de cargar.
+       El orden importa: primero los datos, después la lógica que los usa. -->
+  <script src="js/productos.js" defer></script>
+  <script src="js/tienda.js" defer></script>
 </head>
 <body>
 
@@ -78,36 +82,11 @@
     <section class="seccion">
       <div class="contenedor">
         <h2 class="seccion__titulo">Destacados</h2>
-        <!-- DEMO: solo existe la ficha de las Zapatillas Aurora (producto.html).
-             Las demás tarjetas no son enlace hasta que tengan su propia ficha. -->
-        <ul class="productos productos--destacados">
-          <li class="producto-tarjeta">
-            <a href="producto.html">
-              <img src="img/zapatilla.svg" alt="" width="200" height="200">
-              <p class="etiqueta">Nórdika</p>
-              <h3 class="producto-tarjeta__nombre">Zapatillas Aurora</h3>
-              <p class="precio">$389.900</p>
-            </a>
-          </li>
-          <li class="producto-tarjeta">
-            <img src="img/camisa.svg" alt="" width="200" height="200">
-            <p class="etiqueta">Casa Ferro</p>
-            <h3 class="producto-tarjeta__nombre">Camisa Lino Blanco</h3>
-            <p class="precio">$249.900</p>
-          </li>
-          <li class="producto-tarjeta">
-            <img src="img/bolso.svg" alt="" width="200" height="200">
-            <p class="etiqueta">Vellani</p>
-            <h3 class="producto-tarjeta__nombre">Bolso Siena</h3>
-            <p class="precio">$529.900</p>
-          </li>
-          <li class="producto-tarjeta">
-            <img src="img/reloj.svg" alt="" width="200" height="200">
-            <p class="etiqueta">Horalia</p>
-            <h3 class="producto-tarjeta__nombre">Reloj Clásico 38 mm</h3>
-            <p class="precio">$689.900</p>
-          </li>
-        </ul>
+        <!-- js/tienda.js llena esta lista con los productos marcados como "destacado" -->
+        <ul class="productos productos--destacados" data-destacados></ul>
+        <noscript>
+          <p class="aviso">Para ver los productos necesitas activar JavaScript en tu navegador.</p>
+        </noscript>
       </div>
     </section>
 

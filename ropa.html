@@ -7,6 +7,10 @@
   <meta name="description" content="Camisas, pantalones, chaquetas, vestidos y suéteres de marcas seleccionadas.">
   <link rel="icon" href="img/logo.svg" type="image/svg+xml">
   <link rel="stylesheet" href="css/estilos.css">
+  <!-- "defer": el script se descarga ya, pero se ejecuta cuando el HTML terminó de cargar.
+       El orden importa: primero los datos, después la lógica que los usa. -->
+  <script src="js/productos.js" defer></script>
+  <script src="js/tienda.js" defer></script>
 </head>
 <body>
 
@@ -40,49 +44,15 @@
 
     <header class="categoria-encabezado">
       <h1>Ropa</h1>
-      <p>6 productos</p>
+      <p data-contador></p>
     </header>
 
     <section class="categoria-listado" aria-label="Productos">
-      <!-- Aún no hay fichas de ropa: las tarjetas no son enlace -->
-      <ul class="productos">
-        <li class="producto-tarjeta">
-          <img src="img/camisa.svg" alt="" width="200" height="200">
-          <p class="etiqueta">Casa Ferro</p>
-          <h2 class="producto-tarjeta__nombre">Camisa Lino Blanco</h2>
-          <p class="precio">$249.900</p>
-        </li>
-        <li class="producto-tarjeta">
-          <img src="img/pantalon.svg" alt="" width="200" height="200">
-          <p class="etiqueta">Casa Ferro</p>
-          <h2 class="producto-tarjeta__nombre">Pantalón Sastre</h2>
-          <p class="precio">$299.900</p>
-        </li>
-        <li class="producto-tarjeta">
-          <img src="img/chaqueta.svg" alt="" width="200" height="200">
-          <p class="etiqueta">Nórdika</p>
-          <h2 class="producto-tarjeta__nombre">Chaqueta Montaña</h2>
-          <p class="precio">$589.900</p>
-        </li>
-        <li class="producto-tarjeta">
-          <img src="img/vestido.svg" alt="" width="200" height="200">
-          <p class="etiqueta">Vellani</p>
-          <h2 class="producto-tarjeta__nombre">Vestido Riviera</h2>
-          <p class="precio">$459.900</p>
-        </li>
-        <li class="producto-tarjeta">
-          <img src="img/sueter.svg" alt="" width="200" height="200">
-          <p class="etiqueta">Nórdika</p>
-          <h2 class="producto-tarjeta__nombre">Suéter Merino</h2>
-          <p class="precio">$349.900</p>
-        </li>
-        <li class="producto-tarjeta">
-          <img src="img/camisa.svg" alt="" width="200" height="200">
-          <p class="etiqueta">Costa Alba</p>
-          <h2 class="producto-tarjeta__nombre">Camisa Oxford</h2>
-          <p class="precio">$219.900</p>
-        </li>
-      </ul>
+      <!-- js/tienda.js llena esta lista con los productos de la categoría "ropa" -->
+      <ul class="productos" data-categoria="ropa"></ul>
+      <noscript>
+        <p class="aviso">Para ver los productos necesitas activar JavaScript en tu navegador.</p>
+      </noscript>
     </section>
 
   </main>
