@@ -8,6 +8,9 @@
     seccion         "ropa", "zapatos", "accesorios" o "carrito":
                     marca en la cabecera dónde estamos
     noIndexar       true para que Google no muestre la página
+                    (tampoco aparece en sitemap.xml)
+    imagenCompartir Imagen PNG/JPG al compartir el enlace (opcional;
+                    si no está, se usa la del sitio)
     mainClase       Clase del <main> (por ejemplo "contenedor")
     mainAtributos   Atributos extra del <main> (por ejemplo data-...)
 
@@ -24,6 +27,29 @@
   <meta name="description" content="{{ descripcion }}">
   {%- if noIndexar %}
   <meta name="robots" content="noindex">
+  {%- else %}
+  {%- set urlPagina = page.url | urlAbsoluta %}
+  {%- set imagen = imagenCompartir or sitio.imagenCompartir %}
+
+  <!-- Dirección oficial de esta página: si Google la encuentra con
+       otra dirección (por ejemplo con ?algo al final), usa esta -->
+  <link rel="canonical" href="{{ urlPagina }}">
+
+  <!-- Open Graph: título, texto e imagen al compartir el enlace
+       en WhatsApp, Facebook, LinkedIn, etc. -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="{{ sitio.nombre }}">
+  <meta property="og:locale" content="{{ sitio.idioma }}">
+  <meta property="og:title" content="{{ titulo }}">
+  <meta property="og:description" content="{{ descripcion }}">
+  <meta property="og:url" content="{{ urlPagina }}">
+  <meta property="og:image" content="{{ imagen | urlAbsoluta }}">
+  {%- if imagen == sitio.imagenCompartir %}
+  <meta property="og:image:width" content="{{ sitio.imagenCompartirAncho }}">
+  <meta property="og:image:height" content="{{ sitio.imagenCompartirAlto }}">
+  {%- endif %}
+  <meta property="og:image:alt" content="{{ sitio.nombre }}">
+  <meta name="twitter:card" content="summary_large_image">
   {%- endif %}
   <link rel="icon" href="img/logo.svg" type="image/svg+xml">
   <link rel="stylesheet" href="css/estilos.css">

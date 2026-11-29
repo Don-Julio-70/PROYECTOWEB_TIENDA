@@ -6,12 +6,16 @@ pagination:
   data: catalogo.productos
   size: 1
   alias: producto
+  # Sin esto, solo la primera página entraría en sitemap.xml
+  addAllPagesToCollections: true
 permalink: "producto-{{ producto.id }}.html"
 layout: base.njk
 mainClase: "contenedor"
 eleventyComputed:
   titulo: "{{ producto.nombre }} · {{ producto.marca }} | DIAMOND LUXURY STORE"
   descripcion: "{{ producto.nombre }} de {{ producto.marca }}. {{ producto.resumen }}."
+  # Vacío si la imagen es SVG: entonces se usa la imagen general del sitio
+  imagenCompartir: "{{ producto.imagen | imagenCompartible }}"
 ---
 {%- set categoria = catalogo.categorias | buscarCategoria(producto.categoria) %}
     <nav class="migas" aria-label="Ruta de navegación">
@@ -94,3 +98,9 @@ eleventyComputed:
       </div>
 
     </article>
+
+    <!-- Datos estructurados para Google: producto, precio,
+         existencias y ruta de navegación (ver eleventy.config.js) -->
+    <script type="application/ld+json">
+{{ producto | datosProducto(categoria) | safe }}
+    </script>
