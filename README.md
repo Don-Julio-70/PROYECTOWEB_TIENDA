@@ -48,7 +48,9 @@ navegador y recarga (`F5`) cada vez que guardes un cambio.
 | `accesorios.html` | Categoría Accesorios |
 | `producto.html` | Plantilla de ficha: muestra el producto que diga la dirección, por ejemplo `producto.html?id=bolso-siena` |
 | `js/productos.js` | **Los datos de todos los productos.** Es el único lugar donde se escriben |
+| `carrito.html` | Carrito: cantidades, subtotal y envío |
 | `js/tienda.js` | Arma las tarjetas, los listados y la ficha a partir de los datos |
+| `js/carrito.js` | Agregar, cambiar cantidad y quitar productos; contador de la cabecera |
 | `css/estilos.css` | Todos los estilos, divididos en 11 secciones con un índice al inicio |
 | `img/*.svg` | Logo e ilustraciones de relleno. Cámbialas por fotos reales |
 
@@ -64,10 +66,25 @@ navegador y recarga (`F5`) cada vez que guardes un cambio.
 Si algo no aparece, abre la consola del navegador (`F12` → pestaña **Console**): ahí se ve
 el error. Lo más común es que falte una coma entre productos o una comilla.
 
+### Cómo funciona el carrito
+
+- Se guarda en el navegador con `localStorage`: sigue ahí aunque cierres la pestaña.
+- Solo guarda qué producto, qué talla y cuántas unidades. **El precio siempre se toma de
+  `js/productos.js`**, así que si cambias un precio, el carrito muestra el nuevo.
+- Máximo 10 unidades por producto y talla.
+- Envío gratis desde $300.000. Para cambiar ese monto, edita `ENVIO_GRATIS_DESDE` al
+  inicio de `js/carrito.js`.
+- Para vaciarlo mientras pruebas: consola del navegador (`F12`) →
+  `localStorage.removeItem("dls-carrito")` y recarga.
+
 ### Límites conocidos (es una demo)
 
-- El botón **Agregar al carrito** todavía no guarda nada. El carrito llega en la
-  siguiente etapa.
+- **No se puede pagar.** "Finalizar compra" está desactivado: cobrar de verdad necesita
+  un servidor y una pasarela de pago.
+- El carrito vive en un solo navegador y dispositivo. Si cambias del celular al
+  computador, o borras los datos del navegador, el carrito no te sigue.
+- No hay control de existencias: solo se marcan a mano las tallas agotadas en
+  `js/productos.js`.
 - Los productos se muestran con JavaScript. Si está desactivado, las páginas muestran un
   aviso en vez de los productos, y los buscadores como Google los ven peor que si
   estuvieran escritos en el HTML.

@@ -12,6 +12,7 @@
        El orden importa: primero los datos, después la lógica que los usa. -->
   <script src="js/productos.js" defer></script>
   <script src="js/tienda.js" defer></script>
+  <script src="js/carrito.js" defer></script>
 </head>
 <body>
 
@@ -32,6 +33,11 @@
           <li><a href="accesorios.html">Accesorios</a></li>
         </ul>
       </nav>
+      <!-- Enlace al carrito: js/carrito.js pone el número y el aria-label -->
+      <a class="carrito-enlace" href="carrito.html" aria-label="Carrito" data-carrito-enlace>
+        <img src="img/icono-carrito.svg" alt="" width="24" height="24">
+        <span class="carrito-enlace__cantidad" data-carrito-cantidad hidden>0</span>
+      </a>
     </div>
   </header>
 
