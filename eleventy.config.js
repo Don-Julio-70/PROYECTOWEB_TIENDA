@@ -3,6 +3,8 @@
 // (src/_includes/base.njk), crea las páginas de productos con los
 // datos de src/_data/catalogo.js y deja el sitio terminado en _site/.
 // Documentación: https://www.11ty.dev/docs/config/
+const sitio = require("./src/_data/sitio.js");
+
 module.exports = function (eleventyConfig) {
   // Estas carpetas se copian tal cual, sin procesar
   eleventyConfig.addPassthroughCopy("src/css");
@@ -41,6 +43,67 @@ module.exports = function (eleventyConfig) {
       ayuda += " Tallas agotadas: " + agotadas.join(", ") + ".";
     }
     return ayuda.trim();
+  });
+
+  /* ---------- Filtros para Google y redes sociales ---------- */
+
+  // "/ropa.html" o "img/compartir.png" → dirección completa con https://
+  // La portada usa la dirección del sitio con "/" final, no "/index.html".
+  eleventyConfig.addFilter("urlAbsoluta", (ruta) => {
+    if (ruta === "/index.html") {
+      return sitio.url + "/";
+    }
+    return sitio.url + "/" + ruta.replace(/^\//, "");
+  });
+
+  // Las redes sociales no muestran SVG: si la imagen del producto es
+  // SVG, se devuelve vacío y se usa la imagen general del sitio.
+  eleventyConfig.addFilter("imagenCompartible", (imagen) =>
+    imagen && !imagen.toLowerCase().endsWith(".svg") ? imagen : "");
+
+  // Datos estructurados (schema.org) de una ficha de producto:
+  // le dicen a Google, en un formato que entiende, qué se vende,
+  // a qué precio y si hay existencias. Incluye la ruta de navegación.
+  // Documentación: https://developers.google.com/search/docs/appearance/structured-data/product
+  eleventyConfig.addFilter("datosProducto", (producto, categoria) => {
+    const url = (ruta) => sitio.url + "/" + ruta;
+    const pagina = url("producto-" + producto.id + ".html");
+    const tallasDisponibles = producto.tallas.length - (producto.agotadas || []).length;
+    const hayExistencias = producto.tallas.length === 0 || tallasDisponibles > 0;
+
+    const datos = {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "Product",
+          "name": producto.nombre,
+          "description": producto.descripcion,
+          "image": url(producto.imagen),
+          "sku": producto.id,
+          "brand": { "@type": "Brand", "name": producto.marca },
+          "category": categoria.nombre,
+          "offers": {
+            "@type": "Offer",
+            "url": pagina,
+            "priceCurrency": sitio.moneda,
+            "price": producto.precio,
+            "itemCondition": "https://schema.org/NewCondition",
+            "availability": hayExistencias ? "https://schema.org/InStock" : "https://schema.org/OutOfStock"
+          }
+        },
+        {
+          "@type": "BreadcrumbList",
+          "itemListElement": [
+            { "@type": "ListItem", "position": 1, "name": "Inicio", "item": sitio.url + "/" },
+            { "@type": "ListItem", "position": 2, "name": categoria.nombre, "item": url(categoria.id + ".html") },
+            { "@type": "ListItem", "position": 3, "name": producto.nombre, "item": pagina }
+          ]
+        }
+      ]
+    };
+    // "<" se escribe como \u003c para que ningún texto pueda cerrar
+    // la etiqueta <script> donde va este JSON
+    return JSON.stringify(datos, null, 2).replace(/</g, "\\u003c");
   });
 
   return {

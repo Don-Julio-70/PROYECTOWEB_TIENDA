@@ -70,6 +70,7 @@ publica los archivos sin generar y el sitio se ve roto.
 | Archivo | Qué es |
 |---|---|
 | `src/_data/catalogo.js` | **Los datos de todas las categorías y productos.** Es el único lugar donde se escriben |
+| `src/_data/sitio.js` | Nombre, dirección pública e imagen para compartir del sitio |
 | `src/_includes/base.njk` | **Plantilla común:** el `<head>`, los scripts y el esqueleto de todas las páginas |
 | `src/_includes/cabecera.njk` | Cabecera y menú (el menú sale de las categorías del catálogo) |
 | `src/_includes/pie.njk` | Pie de página |
@@ -80,10 +81,12 @@ publica los archivos sin generar y el sitio se ve roto.
 | `src/carrito.html` | Carrito: cantidades, subtotal y envío |
 | `src/producto.html` | Dirección antigua (`producto.html?id=...`): lleva a la página nueva del producto |
 | `src/404.html` | Página que muestra GitHub Pages cuando una dirección no existe |
+| `src/sitemap.njk` | Genera `sitemap.xml`, la lista de páginas públicas para Google |
 | `src/productos-navegador.njk` | Genera `js/productos.js`, los datos que usa el carrito en el navegador |
 | `src/js/carrito.js` | Agregar, cambiar cantidad y quitar productos; contador de la cabecera |
 | `src/css/estilos.css` | Todos los estilos, divididos en secciones con un índice al inicio |
 | `src/img/*.svg` | Logo e ilustraciones de relleno. Cámbialas por fotos reales |
+| `src/img/compartir.png` | Imagen que aparece al compartir un enlace de la tienda (1200 × 630) |
 | `eleventy.config.js` | Configuración de Eleventy y sus filtros (`precio`, `deCategoria`…) |
 | `tests/*.spec.js` | Pruebas automáticas (ver abajo) |
 | `package.json`, `playwright.config.js` | Comandos (`npm start`, `npm test`…) y configuración de las pruebas |
@@ -138,6 +141,49 @@ productos o una comilla en `catalogo.js`.
 
 Su página (`<id>.html`) y su enlace en el menú se crean solos. Si tiene tallas, agrega
 también su texto de ayuda en `NOTAS_TALLAS`.
+
+### Google y redes sociales
+
+Cada página pública lleva, sin que tengas que escribirlo:
+
+- **Dirección canónica:** le dice a Google cuál es la dirección oficial de la página.
+- **Open Graph:** título, descripción e imagen que aparecen al compartir el enlace en
+  WhatsApp, Facebook o LinkedIn.
+- **Datos estructurados** (solo en las fichas): nombre, marca, precio en pesos y si hay
+  existencias, en un formato que Google entiende. Con ellos, Google *puede* mostrar el
+  precio en los resultados de búsqueda; no está garantizado.
+
+Además se genera **`sitemap.xml`** con todas las páginas públicas. El carrito, la 404 y
+`producto.html` llevan `noIndexar: true`: no entran al mapa y Google no las muestra.
+
+**Imagen al compartir:** las redes no muestran imágenes SVG, así que mientras los
+productos usen ilustraciones SVG, todas las páginas comparten `img/compartir.png`. Cuando
+un producto tenga una foto PNG o JPG en `imagen`, su página usará esa foto
+automáticamente.
+
+**Enviar el mapa del sitio a Google (una sola vez):**
+
+1. Entra a [Google Search Console](https://search.google.com/search-console) con tu
+   cuenta de Google.
+2. Agrega una propiedad de tipo **Prefijo de la URL** con
+   `https://don-julio-70.github.io/PROYECTOWEB_TIENDA/`.
+3. Para comprobar que eres el dueño, elige el método **Etiqueta HTML**: Google te da una
+   etiqueta `<meta name="google-site-verification" ...>`. Pégala en
+   `src/_includes/base.njk`, dentro de `<head>`, publica y pulsa **Verificar**.
+4. En el menú **Sitemaps**, escribe `sitemap.xml` y pulsa **Enviar**.
+
+Google tarda días o semanas en mostrar páginas nuevas.
+
+**Comprobar cómo se ve (después de publicar):**
+
+- Datos estructurados: [Prueba de resultados enriquecidos](https://search.google.com/test/rich-results)
+  con la dirección de una ficha.
+- Vista previa al compartir: pega un enlace en un chat de WhatsApp contigo mismo. Si
+  cambias la imagen y sigue apareciendo la vieja, es porque WhatsApp guarda las vistas
+  previas un tiempo.
+
+**Si algún día usas un dominio propio,** cambia `url` en `src/_data/sitio.js` y todas las
+direcciones se actualizan.
 
 ### Cómo funciona el carrito
 
