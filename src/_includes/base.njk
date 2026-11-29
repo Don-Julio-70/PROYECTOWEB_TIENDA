@@ -25,6 +25,10 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>{{ titulo }}</title>
   <meta name="description" content="{{ descripcion }}">
+  {%- if sitio.verificacionGoogle %}
+  <!-- Verificación de Google Search Console (ver src/_data/sitio.js) -->
+  <meta name="google-site-verification" content="{{ sitio.verificacionGoogle }}">
+  {%- endif %}
   {%- if noIndexar %}
   <meta name="robots" content="noindex">
   {%- else %}
