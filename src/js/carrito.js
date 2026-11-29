@@ -10,10 +10,11 @@
    El precio NO se guarda: siempre se toma de productos.js,
    así nunca se muestra un precio viejo.
 
-   Necesita que antes se carguen productos.js y tienda.js
-   (usa PRODUCTOS, buscarProducto, formatearPrecio y crearElemento).
+   Necesita que antes se cargue js/productos.js (la lista
+   PRODUCTOS), que Eleventy genera desde src/_data/catalogo.js.
 
    Índice
+   0. Utilidades
    1. Guardar y leer
    2. Operaciones del carrito
    3. Contador de la cabecera
@@ -25,6 +26,36 @@
 const CLAVE_CARRITO = "dls-carrito";
 const CANTIDAD_MAXIMA = 10;
 const ENVIO_GRATIS_DESDE = 300000;
+
+
+/* =========================================================
+   0. UTILIDADES
+   ========================================================= */
+
+/* 389900 → "$389.900" */
+function formatearPrecio(valor) {
+  return "$" + valor.toLocaleString("es-CO");
+}
+
+/* Crea un elemento HTML con una clase y un texto opcionales.
+   Usamos textContent (y no innerHTML) para que el texto se
+   muestre tal cual y nunca se interprete como código HTML. */
+function crearElemento(etiqueta, clase, texto) {
+  const elemento = document.createElement(etiqueta);
+  if (clase) {
+    elemento.className = clase;
+  }
+  if (texto !== undefined) {
+    elemento.textContent = texto;
+  }
+  return elemento;
+}
+
+function buscarProducto(id) {
+  return PRODUCTOS.find(function (producto) {
+    return producto.id === id;
+  });
+}
 
 
 /* =========================================================
@@ -199,7 +230,7 @@ function conectarFormularioFicha() {
 function crearLineaCarrito(linea) {
   const producto = buscarProducto(linea.id);
   const clave = claveLinea(linea.id, linea.talla);
-  const urlFicha = "producto.html?id=" + encodeURIComponent(producto.id);
+  const urlFicha = "producto-" + encodeURIComponent(producto.id) + ".html";
 
   const item = crearElemento("li", "linea");
   item.dataset.linea = clave;

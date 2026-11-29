@@ -64,10 +64,11 @@ test("en celulares de 320px el logo y el carrito caben en la misma fila", async 
   expect(Math.abs(logo.y - carrito.y)).toBeLessThan(20);
 });
 
-test("sin JavaScript se muestra un aviso", async ({ browser }) => {
+test("sin JavaScript, el carrito muestra un aviso", async ({ browser }) => {
+  // El carrito es la única parte que necesita JavaScript
   const contexto = await browser.newContext({ javaScriptEnabled: false });
   const page = await contexto.newPage();
-  await page.goto(url("ropa.html"));
+  await page.goto(url("carrito.html"));
   await expect(page.locator(".aviso")).toContainText("activar JavaScript");
   await contexto.close();
 });

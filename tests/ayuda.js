@@ -26,6 +26,17 @@ function vigilarErrores(page) {
   return errores;
 }
 
-const PAGINAS = ["index.html", "ropa.html", "zapatos.html", "accesorios.html", "producto.html?id=zapatillas-aurora", "carrito.html"];
+// Los mismos datos con los que Eleventy genera el sitio
+const catalogo = require("../src/_data/catalogo.js");
 
-module.exports = { RAIZ, url, vigilarErrores, PAGINAS };
+const PAGINAS = [
+  "index.html",
+  ...catalogo.categorias.map((categoria) => categoria.id + ".html"),
+  "producto-zapatillas-aurora.html",
+  "producto-bolso-siena.html",
+  "carrito.html",
+  "404.html",
+  "producto.html?id=no-existe"
+];
+
+module.exports = { RAIZ, url, vigilarErrores, PAGINAS, catalogo };

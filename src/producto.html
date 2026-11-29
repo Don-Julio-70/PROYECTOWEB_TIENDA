@@ -1,93 +1,44 @@
 ---
-# js/tienda.js cambia el título por el nombre del producto
+# DIRECCIÓN ANTIGUA: producto.html?id=bolso-siena
+# Antes todas las fichas usaban esta dirección. Ahora cada producto
+# tiene su propia página (producto-bolso-siena.html). Esta página se
+# queda para que los enlaces viejos sigan funcionando: si el producto
+# existe, el navegador salta a su página nueva.
 titulo: "Producto | DIAMOND LUXURY STORE"
 descripcion: "Ficha de producto de DIAMOND LUXURY STORE."
+noIndexar: true
 mainClase: "contenedor"
 layout: base.njk
 ---
+    <section class="aviso-pagina" data-buscando>
+      <h1>Buscando el producto…</h1>
+      <noscript>
+        <p>Esta dirección ya no se usa. Busca el producto desde el inicio.</p>
+        <a class="boton" href="index.html">Ir al inicio</a>
+      </noscript>
+    </section>
 
-    <!--
-      PLANTILLA DE FICHA
-      Esta página sirve para TODOS los productos. La dirección dice
-      cuál mostrar: producto.html?id=bolso-siena
-      js/tienda.js busca ese id en js/productos.js y llena los
-      elementos que tienen atributos data-ficha-...
-      Todo empieza oculto (hidden) y se muestra cuando ya está lleno,
-      así no se ve una ficha vacía mientras carga.
-    -->
-    <div data-ficha hidden>
-
-      <nav class="migas" aria-label="Ruta de navegación">
-        <ol>
-          <li><a href="index.html">Inicio</a></li>
-          <li><a href="#" data-ficha-categoria></a></li>
-          <li aria-current="page" data-ficha-migas-nombre></li>
-        </ol>
-      </nav>
-
-      <article class="ficha">
-
-        <!-- Columna 1: imagen -->
-        <div class="ficha__imagen">
-          <img src="img/logo.svg" alt="" width="200" height="200" data-ficha-imagen>
-        </div>
-
-        <!-- Columna 2: datos y compra -->
-        <div class="ficha__datos">
-          <p class="etiqueta" data-ficha-marca></p>
-          <h1 class="ficha__nombre" data-ficha-nombre></h1>
-          <p class="ficha__precio" data-ficha-precio></p>
-          <p class="ficha__resumen" data-ficha-resumen></p>
-
-          <!--
-            js/carrito.js intercepta el envío de este formulario, lo
-            agrega al carrito y muestra el mensaje de abajo. El campo
-            oculto "id" dice qué producto se está agregando.
-          -->
-          <form class="ficha__compra" action="carrito.html" method="get" data-form-compra>
-            <input type="hidden" name="id" data-ficha-id>
-
-            <!-- Si el producto no tiene tallas, js/tienda.js oculta este bloque -->
-            <fieldset class="tallas" aria-describedby="tallas-ayuda" data-tallas>
-              <legend>Elige tu talla</legend>
-              <div class="tallas__opciones" data-tallas-opciones></div>
-              <p class="tallas__ayuda" id="tallas-ayuda" data-tallas-ayuda></p>
-            </fieldset>
-
-            <button class="boton boton--ancho" type="submit">Agregar al carrito</button>
-
-            <!-- role="status": el lector de pantalla lee este mensaje cuando cambia -->
-            <p class="ficha__mensaje" role="status" data-mensaje-carrito></p>
-          </form>
-
-          <div class="ficha__info">
-            <details open>
-              <summary>Descripción</summary>
-              <p data-ficha-descripcion></p>
-            </details>
-            <details>
-              <summary>Materiales y cuidado</summary>
-              <ul data-ficha-materiales></ul>
-            </details>
-            <details>
-              <summary>Envíos y cambios</summary>
-              <p>Envío gratis desde $300.000. Tienes 30 días para cambiar la talla
-                 sin costo.</p>
-            </details>
-          </div>
-        </div>
-
-      </article>
-    </div>
-
-    <!-- Se muestra si el id de la dirección no existe en js/productos.js -->
     <section class="aviso-pagina" data-no-encontrado hidden>
       <h1>Producto no encontrado</h1>
       <p>Puede que el enlace esté mal escrito o que el producto ya no esté disponible.</p>
       <a class="boton" href="index.html">Volver al inicio</a>
     </section>
 
-    <noscript>
-      <p class="aviso">Para ver este producto necesitas activar JavaScript en tu navegador.</p>
-    </noscript>
-
+    <script>
+      /* DOMContentLoaded ocurre después de los scripts con "defer",
+         así que PRODUCTOS (de js/productos.js) ya existe aquí */
+      document.addEventListener("DOMContentLoaded", function () {
+        var id = new URLSearchParams(window.location.search).get("id");
+        var existe = PRODUCTOS.some(function (producto) {
+          return producto.id === id;
+        });
+        if (existe) {
+          /* replace: la dirección vieja no queda en el historial */
+          window.location.replace("producto-" + encodeURIComponent(id) + ".html");
+          return;
+        }
+        document.querySelector("[data-buscando]").hidden = true;
+        document.querySelector("[data-no-encontrado]").hidden = false;
+        document.title = "Producto no encontrado | DIAMOND LUXURY STORE";
+      });
+    </script>

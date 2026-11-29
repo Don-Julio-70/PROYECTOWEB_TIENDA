@@ -1,0 +1,20 @@
+{#-
+  TARJETA DE PRODUCTO: una "macro" es una pieza reutilizable,
+  parecida a una función. Se usa así:
+
+    {% from "tarjeta.njk" import tarjeta %}
+    {{ tarjeta(producto, "h2") }}
+
+  nivel: "h2" en las categorías (van bajo el h1)
+         "h3" en la portada (van bajo el h2 "Destacados")
+-#}
+{% macro tarjeta(producto, nivel) %}
+        <li class="producto-tarjeta">
+          <a href="producto-{{ producto.id }}.html">
+            <img src="{{ producto.imagen }}" alt="" width="200" height="200">
+            <p class="etiqueta">{{ producto.marca }}</p>
+            <{{ nivel }} class="producto-tarjeta__nombre">{{ producto.nombre }}</{{ nivel }}>
+            <p class="precio">{{ producto.precio | precio }}</p>
+          </a>
+        </li>
+{%- endmacro %}

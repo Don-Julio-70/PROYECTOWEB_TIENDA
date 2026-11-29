@@ -22,7 +22,7 @@ test("el contador empieza oculto", async ({ page }) => {
 });
 
 test("agregar desde la ficha actualiza el contador y muestra un mensaje", async ({ page }) => {
-  await page.goto(url("producto.html?id=camisa-lino-blanco"));
+  await page.goto(url("producto-camisa-lino-blanco.html"));
 
   // Sin talla, el navegador no deja agregar
   await page.locator("button[type=submit]").click();
@@ -33,7 +33,7 @@ test("agregar desde la ficha actualiza el contador y muestra un mensaje", async 
   await expect(page.locator("[data-mensaje-carrito]")).toContainText("Camisa Lino Blanco, talla M");
   await expect(contador(page)).toHaveText("1");
   // La página no se recarga
-  expect(page.url()).toContain("producto.html?id=camisa-lino-blanco");
+  expect(page.url()).toContain("producto-camisa-lino-blanco.html");
 
   await page.locator("button[type=submit]").click();
   await expect(contador(page)).toHaveText("2");
@@ -41,7 +41,7 @@ test("agregar desde la ficha actualiza el contador y muestra un mensaje", async 
 });
 
 test("la misma prenda en dos tallas son dos líneas distintas", async ({ page }) => {
-  await page.goto(url("producto.html?id=camisa-lino-blanco"));
+  await page.goto(url("producto-camisa-lino-blanco.html"));
   await page.locator("label[for=talla-M]").click();
   await page.locator("button[type=submit]").click();
   await page.locator("label[for=talla-L]").click();

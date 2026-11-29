@@ -1,0 +1,13 @@
+---
+# Genera _site/js/productos.js: la lista de productos que usa el
+# carrito en el navegador. Sale de src/_data/catalogo.js, así que los
+# datos se siguen escribiendo en un solo lugar.
+permalink: "js/productos.js"
+eleventyExcludeFromCollections: true
+---
+/* =========================================================
+   ARCHIVO GENERADO AUTOMÁTICAMENTE POR ELEVENTY.
+   No lo edites: los cambios se pierden. Los productos se
+   editan en src/_data/catalogo.js.
+   ========================================================= */
+const PRODUCTOS = {{ catalogo.productos | dump(2) | safe }};
