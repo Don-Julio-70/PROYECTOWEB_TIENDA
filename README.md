@@ -53,6 +53,9 @@ navegador y recarga (`F5`) cada vez que guardes un cambio.
 | `js/carrito.js` | Agregar, cambiar cantidad y quitar productos; contador de la cabecera |
 | `css/estilos.css` | Todos los estilos, divididos en 11 secciones con un índice al inicio |
 | `img/*.svg` | Logo e ilustraciones de relleno. Cámbialas por fotos reales |
+| `tests/*.spec.js` | Pruebas automáticas (ver abajo) |
+| `package.json`, `playwright.config.js` | Configuración de las pruebas |
+| `.github/workflows/pruebas.yml` | Hace que GitHub corra las pruebas en cada pull request |
 
 ### Cómo agregar o cambiar un producto
 
@@ -76,6 +79,49 @@ el error. Lo más común es que falte una coma entre productos o una comilla.
   inicio de `js/carrito.js`.
 - Para vaciarlo mientras pruebas: consola del navegador (`F12`) →
   `localStorage.removeItem("dls-carrito")` y recarga.
+
+### Pruebas automáticas
+
+Las pruebas abren un navegador de verdad, recorren la tienda y comprueban que todo
+funcione: que no haya enlaces rotos, que las 18 fichas carguen, que el carrito sume bien,
+que los datos de `js/productos.js` no tengan errores, etc. Corren en tamaño celular y
+escritorio.
+
+**El sitio no necesita nada de esto para funcionar.** Solo hace falta para correr las
+pruebas.
+
+**En GitHub:** corren solas en cada pull request. En el PR aparece una marca verde si
+todo pasó o roja si algo falló; en ese caso, entra a **Details** para ver qué prueba
+falló y por qué.
+
+**En tu computador (opcional):**
+
+1. Instala [Node.js](https://nodejs.org/) versión 20 o superior (la opción "LTS").
+2. Abre una terminal en la carpeta del proyecto y corre, una sola vez:
+
+   ```bash
+   npm install
+   ```
+
+   ```bash
+   npx playwright install chromium
+   ```
+
+3. Cada vez que quieras probar:
+
+   ```bash
+   npm test
+   ```
+
+   Para ver las pruebas paso a paso en una ventana:
+
+   ```bash
+   npm run test:ver
+   ```
+
+**Cuándo correrlas:** después de editar `js/productos.js` o cualquier archivo `.js`.
+Si una prueba de `tests/datos.spec.js` falla, el mensaje te dice qué producto y qué
+campo están mal.
 
 ### Límites conocidos (es una demo)
 

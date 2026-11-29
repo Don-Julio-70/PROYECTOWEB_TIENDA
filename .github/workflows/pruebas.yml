@@ -1,0 +1,43 @@
+# Corre las pruebas automáticas en los servidores de GitHub
+# cada vez que se abre o actualiza un pull request, y en cada cambio a main.
+# El resultado aparece en el PR como una marca verde (pasó) o roja (falló).
+name: Pruebas
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  pruebas:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Descargar el código
+        uses: actions/checkout@v4
+
+      - name: Instalar Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Instalar dependencias
+        run: npm ci
+
+      - name: Instalar el navegador
+        run: npx playwright install --with-deps chromium
+
+      - name: Correr las pruebas
+        run: npx playwright test
+
+      - name: Guardar capturas de las pruebas que fallaron
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: resultados-de-pruebas
+          path: test-results/
+          retention-days: 7
