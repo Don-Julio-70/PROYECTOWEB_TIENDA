@@ -1,0 +1,29 @@
+// Funciones que comparten todas las pruebas.
+const path = require("path");
+const { pathToFileURL } = require("url");
+
+const RAIZ = path.join(__dirname, "..");
+
+// "zapatos.html" → dirección file:// de ese archivo, igual que al abrirlo con doble clic.
+// La parte después de "?" (por ejemplo ?id=bolso-siena) se agrega aparte:
+// si no, se convertiría en parte del nombre del archivo.
+function url(archivo) {
+  const [ruta, ...resto] = archivo.split("?");
+  const busqueda = resto.length ? "?" + resto.join("?") : "";
+  return pathToFileURL(path.join(RAIZ, ruta)).href + busqueda;
+}
+
+// Guarda cualquier error de JavaScript que ocurra en la página.
+// Al final de cada prueba revisamos que la lista esté vacía.
+function vigilarErrores(page) {
+  const errores = [];
+  page.on("pageerror", (error) => errores.push(error.message));
+  page.on("console", (mensaje) => {
+    if (mensaje.type() === "error") errores.push(mensaje.text());
+  });
+  return errores;
+}
+
+const PAGINAS = ["index.html", "ropa.html", "zapatos.html", "accesorios.html", "producto.html?id=zapatillas-aurora", "carrito.html"];
+
+module.exports = { RAIZ, url, vigilarErrores, PAGINAS };

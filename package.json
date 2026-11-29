@@ -1,0 +1,12 @@
+{
+  "name": "proyectoweb-tienda",
+  "private": true,
+  "description": "Pruebas automáticas de DIAMOND LUXURY STORE. El sitio en sí no necesita Node.",
+  "scripts": {
+    "test": "playwright test",
+    "test:ver": "playwright test --ui"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.63.0"
+  }
+}

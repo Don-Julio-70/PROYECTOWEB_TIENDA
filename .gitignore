@@ -1,0 +1,6 @@
+# Dependencias que instala npm (se vuelven a crear con "npm install")
+node_modules/
+
+# Resultados que genera Playwright al correr las pruebas
+test-results/
+playwright-report/
