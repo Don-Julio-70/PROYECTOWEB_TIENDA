@@ -1,12 +1,11 @@
-# Corre las pruebas automáticas en los servidores de GitHub
-# cada vez que se abre o actualiza un pull request, y en cada cambio a main.
+# Corre las pruebas automáticas en los servidores de GitHub cada vez
+# que se abre o actualiza un pull request.
 # El resultado aparece en el PR como una marca verde (pasó) o roja (falló).
+# (Los cambios a main los prueba publicar.yml antes de publicar.)
 name: Pruebas
 
 on:
   pull_request:
-  push:
-    branches: [main]
 
 permissions:
   contents: read
@@ -31,8 +30,8 @@ jobs:
       - name: Instalar el navegador
         run: npx playwright install --with-deps chromium
 
-      - name: Correr las pruebas
-        run: npx playwright test
+      - name: Generar el sitio y correr las pruebas
+        run: npm test
 
       - name: Guardar capturas de las pruebas que fallaron
         if: failure()

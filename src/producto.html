@@ -1,44 +1,10 @@
-<!DOCTYPE html>
-<html lang="es">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <!-- js/tienda.js cambia este título por el nombre del producto -->
-  <title>Producto | DIAMOND LUXURY STORE</title>
-  <meta name="description" content="Ficha de producto de DIAMOND LUXURY STORE.">
-  <link rel="icon" href="img/logo.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="css/estilos.css">
-  <script src="js/productos.js" defer></script>
-  <script src="js/tienda.js" defer></script>
-  <script src="js/carrito.js" defer></script>
-</head>
-<body>
-
-  <a class="saltar" href="#contenido">Saltar al contenido</a>
-
-  <!-- ================= CABECERA (igual en todas las páginas) ================= -->
-  <header class="cabecera">
-    <div class="contenedor cabecera__interior">
-      <a class="logo" href="index.html">
-        <img src="img/logo.svg" alt="" width="28" height="28">
-        DIAMOND LUXURY STORE
-      </a>
-      <nav class="menu" aria-label="Principal">
-        <ul>
-          <li><a href="ropa.html">Ropa</a></li>
-          <li><a href="zapatos.html">Zapatos</a></li>
-          <li><a href="accesorios.html">Accesorios</a></li>
-        </ul>
-      </nav>
-      <!-- Enlace al carrito: js/carrito.js pone el número y el aria-label -->
-      <a class="carrito-enlace" href="carrito.html" aria-label="Carrito" data-carrito-enlace>
-        <img src="img/icono-carrito.svg" alt="" width="24" height="24">
-        <span class="carrito-enlace__cantidad" data-carrito-cantidad hidden>0</span>
-      </a>
-    </div>
-  </header>
-
-  <main id="contenido" class="contenedor">
+---
+# js/tienda.js cambia el título por el nombre del producto
+titulo: "Producto | DIAMOND LUXURY STORE"
+descripcion: "Ficha de producto de DIAMOND LUXURY STORE."
+mainClase: "contenedor"
+layout: base.njk
+---
 
     <!--
       PLANTILLA DE FICHA
@@ -125,15 +91,3 @@
       <p class="aviso">Para ver este producto necesitas activar JavaScript en tu navegador.</p>
     </noscript>
 
-  </main>
-
-  <footer class="pie">
-    <div class="contenedor">
-      <p class="pie__marca">DIAMOND LUXURY STORE</p>
-      <p>Ropa, zapatos y accesorios de marcas seleccionadas.</p>
-      <p class="pie__legal">© 2026 DIAMOND LUXURY STORE · Sitio de práctica</p>
-    </div>
-  </footer>
-
-</body>
-</html>

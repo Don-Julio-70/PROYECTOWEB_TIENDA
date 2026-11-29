@@ -1,0 +1,66 @@
+# Publica la tienda en GitHub Pages cada vez que algo llega a main.
+#
+# Pasos: genera el sitio con Eleventy, corre las pruebas y, SOLO si
+# todas pasan, publica la carpeta _site. Si una prueba falla, el sitio
+# publicado se queda como estaba.
+#
+# Requisito (una sola vez): Settings → Pages → Source: "GitHub Actions".
+name: Publicar
+
+on:
+  push:
+    branches: [main]
+  # Permite publicar a mano desde la pestaña Actions → Publicar → Run workflow
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+# Si llegan dos cambios seguidos, no se publican al mismo tiempo
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  generar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Descargar el código
+        uses: actions/checkout@v4
+
+      - name: Instalar Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Instalar dependencias
+        run: npm ci
+
+      - name: Instalar el navegador para las pruebas
+        run: npx playwright install --with-deps chromium
+
+      - name: Generar el sitio y correr las pruebas
+        run: npm test
+
+      - name: Preparar GitHub Pages
+        uses: actions/configure-pages@v5
+
+      - name: Subir el sitio generado
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+
+  publicar:
+    needs: generar
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.publicacion.outputs.page_url }}
+    steps:
+      - name: Publicar en GitHub Pages
+        id: publicacion
+        uses: actions/deploy-pages@v4

@@ -1,47 +1,8 @@
-<!DOCTYPE html>
-<html lang="es">
-<head>
-  <meta charset="UTF-8">
-  <!-- Sin esta línea el celular muestra la página "de escritorio" en miniatura -->
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>DIAMOND LUXURY STORE | Ropa, zapatos y accesorios</title>
-  <meta name="description" content="Tienda multimarca de ropa, zapatos y accesorios seleccionados.">
-  <link rel="icon" href="img/logo.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="css/estilos.css">
-  <!-- "defer": el script se descarga ya, pero se ejecuta cuando el HTML terminó de cargar.
-       El orden importa: primero los datos, después la lógica que los usa. -->
-  <script src="js/productos.js" defer></script>
-  <script src="js/tienda.js" defer></script>
-  <script src="js/carrito.js" defer></script>
-</head>
-<body>
-
-  <!-- Permite a quien usa teclado saltarse el menú -->
-  <a class="saltar" href="#contenido">Saltar al contenido</a>
-
-  <!-- ================= CABECERA ================= -->
-  <header class="cabecera">
-    <div class="contenedor cabecera__interior">
-      <a class="logo" href="index.html">
-        <img src="img/logo.svg" alt="" width="28" height="28">
-        DIAMOND LUXURY STORE
-      </a>
-      <nav class="menu" aria-label="Principal">
-        <ul>
-          <li><a href="ropa.html">Ropa</a></li>
-          <li><a href="zapatos.html">Zapatos</a></li>
-          <li><a href="accesorios.html">Accesorios</a></li>
-        </ul>
-      </nav>
-      <!-- Enlace al carrito: js/carrito.js pone el número y el aria-label -->
-      <a class="carrito-enlace" href="carrito.html" aria-label="Carrito" data-carrito-enlace>
-        <img src="img/icono-carrito.svg" alt="" width="24" height="24">
-        <span class="carrito-enlace__cantidad" data-carrito-cantidad hidden>0</span>
-      </a>
-    </div>
-  </header>
-
-  <main id="contenido">
+---
+titulo: "DIAMOND LUXURY STORE | Ropa, zapatos y accesorios"
+descripcion: "Tienda multimarca de ropa, zapatos y accesorios seleccionados."
+layout: base.njk
+---
 
     <!-- ================= BANNER ================= -->
     <section class="banner">
@@ -117,16 +78,3 @@
       </div>
     </section>
 
-  </main>
-
-  <!-- ================= PIE DE PÁGINA ================= -->
-  <footer class="pie">
-    <div class="contenedor">
-      <p class="pie__marca">DIAMOND LUXURY STORE</p>
-      <p>Ropa, zapatos y accesorios de marcas seleccionadas.</p>
-      <p class="pie__legal">© 2026 DIAMOND LUXURY STORE · Sitio de práctica</p>
-    </div>
-  </footer>
-
-</body>
-</html>
