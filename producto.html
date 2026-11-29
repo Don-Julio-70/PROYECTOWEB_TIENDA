@@ -10,6 +10,7 @@
   <link rel="stylesheet" href="css/estilos.css">
   <script src="js/productos.js" defer></script>
   <script src="js/tienda.js" defer></script>
+  <script src="js/carrito.js" defer></script>
 </head>
 <body>
 
@@ -29,6 +30,11 @@
           <li><a href="accesorios.html">Accesorios</a></li>
         </ul>
       </nav>
+      <!-- Enlace al carrito: js/carrito.js pone el número y el aria-label -->
+      <a class="carrito-enlace" href="carrito.html" aria-label="Carrito" data-carrito-enlace>
+        <img src="img/icono-carrito.svg" alt="" width="24" height="24">
+        <span class="carrito-enlace__cantidad" data-carrito-cantidad hidden>0</span>
+      </a>
     </div>
   </header>
 
@@ -68,12 +74,11 @@
           <p class="ficha__resumen" data-ficha-resumen></p>
 
           <!--
-            AVISO: el carrito todavía no existe (llega en el próximo PR).
-            Por ahora, al enviar, el navegador solo recarga la página
-            con la talla en la dirección. El campo oculto "id" sirve
-            para no perder qué producto se estaba viendo.
+            js/carrito.js intercepta el envío de este formulario, lo
+            agrega al carrito y muestra el mensaje de abajo. El campo
+            oculto "id" dice qué producto se está agregando.
           -->
-          <form class="ficha__compra" action="producto.html" method="get">
+          <form class="ficha__compra" action="carrito.html" method="get" data-form-compra>
             <input type="hidden" name="id" data-ficha-id>
 
             <!-- Si el producto no tiene tallas, js/tienda.js oculta este bloque -->
@@ -84,6 +89,9 @@
             </fieldset>
 
             <button class="boton boton--ancho" type="submit">Agregar al carrito</button>
+
+            <!-- role="status": el lector de pantalla lee este mensaje cuando cambia -->
+            <p class="ficha__mensaje" role="status" data-mensaje-carrito></p>
           </form>
 
           <div class="ficha__info">

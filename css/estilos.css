@@ -15,8 +15,9 @@
    7.  Tarjetas de producto y cuadrícula
    8.  Página de categoría
    9.  Ficha de producto y selector de talla
-   10. Pie de página
-   11. Pantallas medianas y grandes
+   10. Carrito
+   11. Pie de página
+   12. Pantallas medianas y grandes
    ========================================================= */
 
 
@@ -200,7 +201,9 @@ a {
 
 /* =========================================================
    4. CABECERA Y MENÚ
-   En celular: logo arriba y menú debajo, centrados.
+   En celular: logo a la izquierda y carrito a la derecha;
+   el menú va en una segunda fila, centrado.
+   "order" cambia el orden en que se ven, sin cambiar el HTML.
    ========================================================= */
 .cabecera {
   border-bottom: 1px solid var(--color-borde);
@@ -209,10 +212,64 @@ a {
 
 .cabecera__interior {
   display: flex;
-  flex-direction: column;
+  flex-wrap: wrap;           /* permite que el menú baje a otra fila */
   align-items: center;
+  justify-content: space-between;
   gap: var(--espacio-s);
   padding-block: var(--espacio-m);
+}
+
+.cabecera__interior .logo {
+  order: 1;
+}
+
+.cabecera__interior .carrito-enlace {
+  order: 2;
+}
+
+.cabecera__interior .menu {
+  order: 3;
+  flex-basis: 100%;          /* ocupa toda la fila */
+}
+
+.menu ul {
+  justify-content: center;
+}
+
+/* --- Enlace al carrito (ícono con contador) --- */
+.carrito-enlace {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;               /* 44px: tamaño mínimo cómodo para tocar */
+  height: 44px;
+  border-bottom: 2px solid transparent;
+}
+
+.carrito-enlace img {
+  width: 24px;
+  height: 24px;
+}
+
+.carrito-enlace[aria-current="page"] {
+  border-bottom-color: var(--color-dorado);
+}
+
+.carrito-enlace__cantidad {
+  position: absolute;
+  top: 2px;
+  right: 0;
+  min-width: 1.25rem;
+  height: 1.25rem;
+  padding-inline: 0.25rem;
+  font-size: 0.7rem;
+  font-weight: 600;
+  line-height: 1.25rem;
+  text-align: center;
+  color: #ffffff;
+  background-color: var(--color-negro);
+  border-radius: 999px;      /* forma de píldora */
 }
 
 .logo {
@@ -220,8 +277,8 @@ a {
   align-items: center;
   gap: var(--espacio-s);
   font-family: var(--fuente-titulos);
-  font-size: 1rem;
-  letter-spacing: 0.1em;
+  font-size: 0.9rem;         /* compacto para celulares de 320px */
+  letter-spacing: 0.05em;
   text-decoration: none;
   white-space: nowrap;
 }
@@ -276,9 +333,27 @@ a {
   transition: background-color 0.2s, color 0.2s;
 }
 
-.boton:hover {
-  color: var(--color-negro);
-  background-color: transparent;
+/* (hover: hover) = solo en dispositivos con mouse. En celulares el
+   efecto se "pega" después de tocar y el botón parece cambiar de estado */
+@media (hover: hover) {
+  .boton:hover {
+    color: var(--color-negro);
+    background-color: transparent;
+  }
+
+  .boton--claro:hover {
+    color: #ffffff;
+    background-color: transparent;
+  }
+}
+
+/* Botón desactivado: se ve apagado y no reacciona al mouse */
+.boton:disabled,
+.boton:disabled:hover {
+  color: #ffffff;
+  background-color: var(--color-negro);
+  opacity: 0.45;
+  cursor: not-allowed;
 }
 
 /* Variante blanca, para usar sobre fondos oscuros */
@@ -288,10 +363,6 @@ a {
   border-color: #ffffff;
 }
 
-.boton--claro:hover {
-  color: #ffffff;
-  background-color: transparent;
-}
 
 /* Variante que ocupa todo el ancho disponible */
 .boton--ancho {
@@ -616,7 +687,186 @@ a {
 
 
 /* =========================================================
-   10. PIE DE PÁGINA
+   10. CARRITO
+   ========================================================= */
+
+/* Mensaje que aparece en la ficha al agregar un producto.
+   Está siempre en la página (para que el lector de pantalla lo
+   anuncie), pero vacío no ocupa espacio. */
+.ficha__mensaje:not(:empty) {
+  margin: var(--espacio-m) 0 0;
+  padding: var(--espacio-m);
+  background-color: var(--color-crema);
+  border-left: 3px solid var(--color-dorado);
+}
+
+.ficha__mensaje:empty {
+  margin: 0;
+}
+
+.carrito__titulo {
+  font-size: 2rem;
+  margin-block: var(--espacio-m) var(--espacio-l);
+}
+
+/* Sin contorno al recibir el foco desde JavaScript */
+.carrito__titulo:focus {
+  outline: none;
+}
+
+.carrito {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--espacio-l);
+  padding-bottom: var(--espacio-xl);
+}
+
+.carrito__lista {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-top: 1px solid var(--color-borde);
+}
+
+/* Una línea del carrito: imagen a la izquierda, datos a la derecha */
+.linea {
+  display: grid;
+  grid-template-columns: 80px 1fr;
+  gap: var(--espacio-s) var(--espacio-m);
+  padding-block: var(--espacio-m);
+  border-bottom: 1px solid var(--color-borde);
+}
+
+.linea__imagen {
+  width: 80px;
+  height: 80px;
+  padding: 10px;
+  object-fit: contain;
+  background-color: var(--color-crema);
+  border-radius: var(--radio);
+}
+
+.linea__nombre {
+  margin: 0.25rem 0;
+  font-size: 1.1rem;
+}
+
+.linea__nombre a {
+  text-decoration: none;
+}
+
+.linea__nombre a:hover {
+  text-decoration: underline;
+}
+
+.linea__detalle {
+  margin-bottom: var(--espacio-s);
+  font-size: 0.9rem;
+  color: var(--color-texto-suave);
+}
+
+.linea__acciones {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--espacio-m);
+}
+
+.linea__subtotal {
+  grid-column: 2;            /* debajo de los datos, no de la imagen */
+  margin: 0;
+  font-weight: 600;
+}
+
+/* Control de cantidad: − 2 + */
+.cantidad {
+  display: inline-flex;
+  align-items: center;
+  border: 1px solid var(--color-borde);
+  border-radius: var(--radio);
+}
+
+.cantidad__boton {
+  width: 44px;
+  height: 44px;
+  font: inherit;
+  font-size: 1.2rem;
+  color: var(--color-texto);
+  background: none;
+  border: 0;
+  cursor: pointer;
+}
+
+.cantidad__boton:disabled {
+  color: #b5b0a8;
+  cursor: not-allowed;
+}
+
+.cantidad__valor {
+  min-width: 2rem;
+  text-align: center;
+}
+
+/* Botón con aspecto de enlace */
+.linea__quitar {
+  min-height: 44px;
+  padding: 0;
+  font: inherit;
+  font-size: 0.9rem;
+  color: var(--color-texto-suave);
+  text-decoration: underline;
+  background: none;
+  border: 0;
+  cursor: pointer;
+}
+
+.linea__quitar:hover {
+  color: var(--color-texto);
+}
+
+/* Resumen del pedido */
+.carrito__resumen {
+  padding: var(--espacio-l) var(--espacio-m);
+  background-color: var(--color-crema);
+  border-radius: var(--radio);
+}
+
+.carrito__resumen h2 {
+  font-size: 1.35rem;
+}
+
+.carrito__resumen dl {
+  margin: 0 0 var(--espacio-m);
+}
+
+.resumen__fila {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--espacio-m);
+  padding-block: var(--espacio-s);
+}
+
+.resumen__fila dd {
+  margin: 0;
+  text-align: right;
+}
+
+.resumen__fila--total {
+  margin-top: var(--espacio-s);
+  font-size: 1.15rem;
+  font-weight: 600;
+  border-top: 1px solid var(--color-borde);
+}
+
+.resumen__nota {
+  margin: var(--espacio-s) 0 var(--espacio-m);
+  font-size: 0.85rem;
+  color: var(--color-texto-suave);
+}
+
+
+/* =========================================================
+   11. PIE DE PÁGINA
    ========================================================= */
 .pie {
   padding-block: var(--espacio-l);
@@ -640,14 +890,30 @@ a {
 
 
 /* =========================================================
-   11. PANTALLAS MEDIANAS Y GRANDES
+   12. PANTALLAS MEDIANAS Y GRANDES
+   min-width: 360px  → celulares normales (no los más pequeños)
    min-width: 768px  → tablets y en adelante
    min-width: 1024px → computadores
    ========================================================= */
+@media (min-width: 360px) {
+  /* La mayoría de celulares: el logo recupera su tamaño normal */
+  .logo {
+    font-size: 1rem;
+    letter-spacing: 0.1em;
+  }
+}
+
 @media (min-width: 768px) {
-  .cabecera__interior {
-    flex-direction: row;
-    justify-content: space-between;
+  /* Escritorio: logo | menú | carrito, todo en una fila */
+  .cabecera__interior .menu {
+    order: 2;
+    flex-basis: auto;
+    margin-left: auto;
+  }
+
+  .cabecera__interior .carrito-enlace {
+    order: 3;
+    margin-left: var(--espacio-m);
   }
 
   .logo {
@@ -686,6 +952,27 @@ a {
     grid-template-columns: 1fr 1fr;
     align-items: start;
     gap: var(--espacio-xl);
+  }
+
+  /* Carrito: lista a la izquierda, resumen a la derecha */
+  .carrito {
+    grid-template-columns: 1fr 20rem;
+    align-items: start;
+    gap: var(--espacio-xl);
+  }
+
+  .linea {
+    grid-template-columns: 100px 1fr auto;
+  }
+
+  .linea__imagen {
+    width: 100px;
+    height: 100px;
+  }
+
+  .linea__subtotal {
+    grid-column: 3;
+    grid-row: 1;
   }
 
   .ficha__compra .boton--ancho {
