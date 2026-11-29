@@ -17,6 +17,10 @@ module.exports = {
   imagenCompartirAncho: 1200,
   imagenCompartirAlto: 630,
 
+  // Código que demuestra a Google Search Console que eres el dueño del
+  // sitio. NO lo borres: si desaparece, Google deja de reconocerte.
+  verificacionGoogle: "tmuA9zAezskzyJr9kuUi2H34amfTPl-IYeUZMOS1N-A",
+
   idioma: "es_CO",
   moneda: "COP"
 };

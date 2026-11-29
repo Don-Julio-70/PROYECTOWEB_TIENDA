@@ -129,3 +129,9 @@ test("la imagen general para compartir mide 1200 × 630", () => {
   expect(png.readUInt32BE(16)).toBe(sitio.imagenCompartirAncho);
   expect(png.readUInt32BE(20)).toBe(sitio.imagenCompartirAlto);
 });
+
+test("la portada tiene la verificación de Google Search Console", () => {
+  // Si esta etiqueta desaparece, Google deja de reconocer al dueño del sitio
+  expect(sitio.verificacionGoogle, "falta verificacionGoogle en src/_data/sitio.js").toBeTruthy();
+  expect(leer("index.html")).toContain(`<meta name="google-site-verification" content="${sitio.verificacionGoogle}">`);
+});
