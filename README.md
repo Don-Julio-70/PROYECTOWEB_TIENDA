@@ -8,8 +8,9 @@ Tienda multimarca de práctica de ropa, zapatos y accesorios, hecha con HTML, CS
 JavaScript sin frameworks. Está pensada primero para celular.
 
 El sitio se **genera** con [Eleventy](https://www.11ty.dev/): tú editas los archivos de
-`src/`, Eleventy les pone la cabecera y el pie comunes y deja el sitio terminado en
-`_site/`. Así la cabecera se escribe una sola vez y no hay que copiarla en cada página.
+`src/`, Eleventy les pone la cabecera y el pie comunes, crea una página por cada producto
+y categoría a partir de los datos, y deja el sitio terminado en `_site/`. Así la cabecera
+se escribe una sola vez y los productos también.
 
 **Dirección del sitio:** <https://don-julio-70.github.io/PROYECTOWEB_TIENDA/>
 
@@ -68,24 +69,27 @@ publica los archivos sin generar y el sitio se ve roto.
 
 | Archivo | Qué es |
 |---|---|
+| `src/_data/catalogo.js` | **Los datos de todas las categorías y productos.** Es el único lugar donde se escriben |
 | `src/_includes/base.njk` | **Plantilla común:** el `<head>`, los scripts y el esqueleto de todas las páginas |
-| `src/_includes/cabecera.njk` | **Cabecera y menú.** Es el único lugar donde se escriben |
-| `src/_includes/pie.njk` | **Pie de página.** Es el único lugar donde se escribe |
+| `src/_includes/cabecera.njk` | Cabecera y menú (el menú sale de las categorías del catálogo) |
+| `src/_includes/pie.njk` | Pie de página |
+| `src/_includes/tarjeta.njk` | Tarjeta de producto, reutilizada en la portada y en las categorías |
 | `src/index.html` | Portada: banner, categorías, productos destacados y beneficios |
-| `src/ropa.html`, `src/zapatos.html`, `src/accesorios.html` | Categorías |
-| `src/producto.html` | Plantilla de ficha: muestra el producto que diga la dirección, por ejemplo `producto.html?id=bolso-siena` |
+| `src/categoria.njk` | **Plantilla de categoría:** genera `ropa.html`, `zapatos.html` y `accesorios.html` |
+| `src/ficha.njk` | **Plantilla de producto:** genera una página por producto, como `producto-bolso-siena.html` |
 | `src/carrito.html` | Carrito: cantidades, subtotal y envío |
-| `src/js/productos.js` | **Los datos de todos los productos.** Es el único lugar donde se escriben |
-| `src/js/tienda.js` | Arma las tarjetas, los listados y la ficha a partir de los datos |
+| `src/producto.html` | Dirección antigua (`producto.html?id=...`): lleva a la página nueva del producto |
+| `src/404.html` | Página que muestra GitHub Pages cuando una dirección no existe |
+| `src/productos-navegador.njk` | Genera `js/productos.js`, los datos que usa el carrito en el navegador |
 | `src/js/carrito.js` | Agregar, cambiar cantidad y quitar productos; contador de la cabecera |
 | `src/css/estilos.css` | Todos los estilos, divididos en secciones con un índice al inicio |
 | `src/img/*.svg` | Logo e ilustraciones de relleno. Cámbialas por fotos reales |
-| `eleventy.config.js` | Configuración de Eleventy |
+| `eleventy.config.js` | Configuración de Eleventy y sus filtros (`precio`, `deCategoria`…) |
 | `tests/*.spec.js` | Pruebas automáticas (ver abajo) |
 | `package.json`, `playwright.config.js` | Comandos (`npm start`, `npm test`…) y configuración de las pruebas |
 | `.github/workflows/pruebas.yml` | Corre las pruebas en cada pull request |
 | `.github/workflows/publicar.yml` | Genera, prueba y publica el sitio cuando algo llega a `main` |
-| `_site/` | Sitio generado. **No se edita ni se sube a GitHub**: se vuelve a crear solo |
+| `_site/` | Sitio generado. **No se edita ni se sube a GitHub**: se borra y se vuelve a crear en cada generación |
 
 ### Cómo es una página en `src/`
 
@@ -94,47 +98,53 @@ después solo tiene lo que va dentro de `<main>`:
 
 ```html
 ---
-titulo: "Zapatos | DIAMOND LUXURY STORE"
-descripcion: "Zapatillas, botines, mocasines, sandalias y tacones de marcas seleccionadas."
-seccion: "zapatos"
+titulo: "Tu carrito | DIAMOND LUXURY STORE"
+descripcion: "Revisa los productos de tu carrito."
+seccion: "carrito"
 mainClase: "contenedor"
 layout: base.njk
 ---
-<h1>Zapatos</h1>
+<h1>Tu carrito</h1>
 ...
 ```
+
+Las categorías y los productos no tienen un archivo cada uno: los generan las
+plantillas `src/categoria.njk` y `src/ficha.njk` a partir del catálogo.
 
 `layout: base.njk` le dice a Eleventy que use la plantilla común. `seccion` marca en el
 menú dónde estamos. La explicación de cada dato está al inicio de
 `src/_includes/base.njk`.
 
-### Cómo agregar una sección al menú
-
-1. Crea la página en `src/`, por ejemplo `src/novedades.html`, copiando una categoría.
-2. En `src/_includes/cabecera.njk`, agrega una línea a la lista `secciones`:
-   `["novedades", "Novedades"]`.
-
-El menú cambia en todas las páginas a la vez.
-
 ### Cómo agregar o cambiar un producto
 
-1. Abre `src/js/productos.js`.
+1. Abre `src/_data/catalogo.js`.
 2. Para cambiar un precio, un nombre o las tallas, edita ese producto y guarda.
 3. Para agregar uno, copia un producto de la misma categoría, pégalo en su grupo y
-   cambia los datos. El `id` debe ser único, sin espacios ni tildes.
-4. Con `npm start` corriendo, el producto aparece solo en su categoría (y en la portada
-   si tiene `destacado: true`), con su ficha.
+   cambia los datos. El `id` debe ser único, sin espacios ni tildes: define la dirección
+   de su página (`producto-<id>.html`).
+4. Con `npm start` corriendo, aparece solo en su categoría (y en la portada si tiene
+   `destacado: true`), con su propia página.
 5. Corre `npm test`: si te equivocaste en algún dato, la prueba te dice qué producto y
    qué campo.
 
-Si algo no aparece, abre la consola del navegador (`F12` → pestaña **Console**): ahí se ve
-el error. Lo más común es que falte una coma entre productos o una comilla.
+Si `npm start` muestra un error en la terminal, lo más común es que falte una coma entre
+productos o una comilla en `catalogo.js`.
+
+### Cómo agregar una categoría
+
+1. En `src/_data/catalogo.js`, agrega un elemento a `CATEGORIAS` con `id`, `nombre` y
+   `descripcion`.
+2. Agrega productos con esa `categoria`.
+
+Su página (`<id>.html`) y su enlace en el menú se crean solos. Si tiene tallas, agrega
+también su texto de ayuda en `NOTAS_TALLAS`.
 
 ### Cómo funciona el carrito
 
 - Se guarda en el navegador con `localStorage`: sigue ahí aunque cierres la pestaña.
 - Solo guarda qué producto, qué talla y cuántas unidades. **El precio siempre se toma de
-  `src/js/productos.js`**, así que si cambias un precio, el carrito muestra el nuevo.
+  los datos del catálogo** (`js/productos.js`, que Eleventy genera desde
+  `src/_data/catalogo.js`), así que si cambias un precio, el carrito muestra el nuevo.
 - Máximo 10 unidades por producto y talla.
 - Envío gratis desde $300.000. Para cambiar ese monto, edita `ENVIO_GRATIS_DESDE` al
   inicio de `src/js/carrito.js`.
@@ -171,8 +181,10 @@ falló y por qué.
 - El carrito vive en un solo navegador y dispositivo. Si cambias del celular al
   computador, o borras los datos del navegador, el carrito no te sigue.
 - No hay control de existencias: solo se marcan a mano las tallas agotadas en
-  `src/js/productos.js`.
-- Los productos todavía se muestran con JavaScript. Si está desactivado, las páginas
-  muestran un aviso en vez de los productos, y los buscadores como Google los ven peor
-  que si estuvieran escritos en el HTML. Se resolverá generándolos con Eleventy.
+  `src/_data/catalogo.js`.
+- El carrito necesita JavaScript. El resto del sitio (categorías y fichas) funciona sin
+  él, porque Eleventy genera el HTML completo.
+- `404.html` usa direcciones relativas: se ve bien para direcciones como
+  `/PROYECTOWEB_TIENDA/algo.html`, pero sin estilos en direcciones con subcarpetas
+  (`/PROYECTOWEB_TIENDA/a/b.html`). El sitio no usa subcarpetas, así que es poco probable.
 - Las marcas (Nórdika, Casa Ferro, Vellani, Costa Alba, Horalia) son inventadas.

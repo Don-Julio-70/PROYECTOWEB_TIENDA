@@ -3,6 +3,7 @@ titulo: "DIAMOND LUXURY STORE | Ropa, zapatos y accesorios"
 descripcion: "Tienda multimarca de ropa, zapatos y accesorios seleccionados."
 layout: base.njk
 ---
+{%- from "tarjeta.njk" import tarjeta %}
 
     <!-- ================= BANNER ================= -->
     <section class="banner">
@@ -49,11 +50,12 @@ layout: base.njk
     <section class="seccion">
       <div class="contenedor">
         <h2 class="seccion__titulo">Destacados</h2>
-        <!-- js/tienda.js llena esta lista con los productos marcados como "destacado" -->
-        <ul class="productos productos--destacados" data-destacados></ul>
-        <noscript>
-          <p class="aviso">Para ver los productos necesitas activar JavaScript en tu navegador.</p>
-        </noscript>
+        <!-- Productos con "destacado: true" en src/_data/catalogo.js -->
+        <ul class="productos productos--destacados">
+          {%- for producto in catalogo.productos | selectattr("destacado") %}
+{{ tarjeta(producto, "h3") }}
+          {%- endfor %}
+        </ul>
       </div>
     </section>
 

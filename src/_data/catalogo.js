@@ -1,19 +1,24 @@
 /* =========================================================
-   DIAMOND LUXURY STORE — Datos de los productos
+   DIAMOND LUXURY STORE — Datos del catálogo
    ---------------------------------------------------------
-   Este es el ÚNICO lugar donde se escriben los productos.
-   Las páginas de categoría, los destacados de la portada y
-   la ficha de producto se arman a partir de esta lista.
+   Este es el ÚNICO lugar donde se escriben los productos y
+   las categorías. Con estos datos, Eleventy genera:
+   - las páginas de categoría (ropa.html, zapatos.html, ...)
+   - una página por producto (producto-bolso-siena.html, ...)
+   - los destacados de la portada
+   - js/productos.js, que usa el carrito en el navegador
 
    Para agregar un producto, copia uno de la misma categoría,
-   pégalo al final de su grupo y cambia los datos.
+   pégalo al final de su grupo y cambia los datos. Su página
+   se crea sola. Después corre "npm test": si algún dato está
+   mal, la prueba te dice cuál.
 
    Campos de cada producto:
-   - id          Texto único, sin espacios ni tildes. Va en la
-                 dirección: producto.html?id=zapatillas-aurora
+   - id          Texto único, sin espacios ni tildes. Define la
+                 dirección: producto-zapatillas-aurora.html
    - nombre      Nombre que se muestra
    - marca       Marca del producto
-   - categoria   "ropa", "zapatos" o "accesorios"
+   - categoria   El id de una de las CATEGORIAS de abajo
    - precio      Número en pesos, SIN puntos: 389900
    - imagen      Ruta de la imagen
    - destacado   true si aparece en la portada (opcional)
@@ -25,6 +30,25 @@
    - notaTallas  Texto de ayuda propio (opcional). Si no está,
                  se usa el de su categoría (ver NOTAS_TALLAS)
    ========================================================= */
+
+/* Categorías: el orden es el del menú */
+const CATEGORIAS = [
+  {
+    id: "ropa",
+    nombre: "Ropa",
+    descripcion: "Camisas, pantalones, chaquetas, vestidos y suéteres de marcas seleccionadas."
+  },
+  {
+    id: "zapatos",
+    nombre: "Zapatos",
+    descripcion: "Zapatillas, botines, mocasines, sandalias y tacones de marcas seleccionadas."
+  },
+  {
+    id: "accesorios",
+    nombre: "Accesorios",
+    descripcion: "Bolsos, relojes, gafas, cinturones, billeteras y joyería de marcas seleccionadas."
+  }
+];
 
 const NOTAS_TALLAS = {
   zapatos: "Numeración europea (EU).",
@@ -267,3 +291,11 @@ const PRODUCTOS = [
     tallas: []
   }
 ];
+
+/* Eleventy lee lo que se exporta aquí como "catalogo":
+   en las plantillas se usa catalogo.productos, catalogo.categorias, etc. */
+module.exports = {
+  categorias: CATEGORIAS,
+  notasTallas: NOTAS_TALLAS,
+  productos: PRODUCTOS
+};

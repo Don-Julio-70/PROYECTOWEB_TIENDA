@@ -1,32 +1,33 @@
-// Revisa que js/productos.js no tenga errores de datos.
+// Revisa que src/_data/catalogo.js no tenga errores de datos.
 // Es la prueba más útil cuando agregas o editas productos: te dice
 // exactamente qué producto y qué campo están mal.
+// No necesita navegador: lee el archivo directamente.
 const { test, expect } = require("@playwright/test");
 const fs = require("fs");
 const path = require("path");
-const { RAIZ, url } = require("./ayuda");
+const { RAIZ, catalogo } = require("./ayuda");
 
-const CATEGORIAS = ["ropa", "zapatos", "accesorios"];
+const { categorias, productos, notasTallas } = catalogo;
+const idsCategorias = categorias.map((categoria) => categoria.id);
 
-let productos;
-let notas;
-
-test.beforeAll(async ({ browser }, info) => {
-  // Los datos no dependen del tamaño de pantalla: basta revisarlos una vez
+// Los datos no dependen del tamaño de pantalla: basta revisarlos una vez
+test.beforeEach(({}, info) => {
   test.skip(info.project.name !== "celular", "Los datos se revisan una sola vez");
+});
 
-  // productos.js no es un módulo de Node: lo cargamos en el navegador y leemos la lista
-  const page = await browser.newPage();
-  await page.goto(url("index.html"));
-  productos = await page.evaluate(() => PRODUCTOS);
-  notas = await page.evaluate(() => NOTAS_TALLAS);
-  await page.close();
+test("las categorías tienen id único, nombre y descripción", () => {
+  expect(new Set(idsCategorias).size, "hay categorías con el mismo id").toBe(categorias.length);
+  for (const categoria of categorias) {
+    expect(categoria.id, `id de categoría inválido: "${categoria.id}"`).toMatch(/^[a-z0-9]+(-[a-z0-9]+)*$/);
+    expect(categoria.nombre, `categoría "${categoria.id}": falta "nombre"`).toBeTruthy();
+    expect(categoria.descripcion, `categoría "${categoria.id}": falta "descripcion"`).toBeTruthy();
+  }
 });
 
 test("hay productos en cada categoría", () => {
-  for (const categoria of CATEGORIAS) {
-    const cantidad = productos.filter((p) => p.categoria === categoria).length;
-    expect(cantidad, `la categoría "${categoria}" no tiene productos`).toBeGreaterThan(0);
+  for (const id of idsCategorias) {
+    const cantidad = productos.filter((p) => p.categoria === id).length;
+    expect(cantidad, `la categoría "${id}" no tiene productos`).toBeGreaterThan(0);
   }
 });
 
@@ -45,7 +46,7 @@ test("cada producto tiene todos los campos obligatorios", () => {
     for (const campo of ["nombre", "marca", "resumen", "descripcion"]) {
       expect(typeof p[campo] === "string" && p[campo].trim() !== "", `${donde}: falta "${campo}"`).toBe(true);
     }
-    expect(CATEGORIAS, `${donde}: categoría desconocida "${p.categoria}"`).toContain(p.categoria);
+    expect(idsCategorias, `${donde}: categoría desconocida "${p.categoria}"`).toContain(p.categoria);
     expect(Number.isInteger(p.precio) && p.precio > 0, `${donde}: el precio debe ser un número entero sin puntos, como 389900`).toBe(true);
     expect(Array.isArray(p.materiales) && p.materiales.length > 0, `${donde}: "materiales" debe ser una lista con al menos un elemento`).toBe(true);
     expect(Array.isArray(p.tallas), `${donde}: "tallas" debe ser una lista (vacía [] si no tiene tallas)`).toBe(true);
@@ -72,7 +73,7 @@ test("las tallas agotadas están en la lista de tallas", () => {
 
 test("los productos con tallas tienen un texto de ayuda", () => {
   for (const p of productos.filter((p) => p.tallas.length > 0)) {
-    expect(Boolean(p.notaTallas || notas[p.categoria]), `producto "${p.id}": tiene tallas pero no "notaTallas" ni nota de su categoría`).toBe(true);
+    expect(Boolean(p.notaTallas || notasTallas[p.categoria]), `producto "${p.id}": tiene tallas pero no "notaTallas" ni nota de su categoría`).toBe(true);
   }
 });
 

@@ -1,0 +1,41 @@
+---
+# PLANTILLA DE CATEGORÍA
+# Este único archivo genera ropa.html, zapatos.html y accesorios.html.
+# "pagination" le dice a Eleventy: recorre catalogo.categorias de a una
+# (size: 1) y, cada vez, llama "categoria" a la que está procesando.
+pagination:
+  data: catalogo.categorias
+  size: 1
+  alias: categoria
+permalink: "{{ categoria.id }}.html"
+layout: base.njk
+mainClase: "contenedor"
+# eleventyComputed: datos que dependen de la categoría de cada página
+eleventyComputed:
+  titulo: "{{ categoria.nombre }} | DIAMOND LUXURY STORE"
+  descripcion: "{{ categoria.descripcion }}"
+  seccion: "{{ categoria.id }}"
+---
+{%- from "tarjeta.njk" import tarjeta -%}
+{%- set productos = catalogo.productos | deCategoria(categoria.id) %}
+    <!-- Ruta de navegación ("migas de pan") -->
+    <nav class="migas" aria-label="Ruta de navegación">
+      <ol>
+        <li><a href="index.html">Inicio</a></li>
+        <li aria-current="page">{{ categoria.nombre }}</li>
+      </ol>
+    </nav>
+
+    <header class="categoria-encabezado">
+      <h1>{{ categoria.nombre }}</h1>
+      <p>{{ productos.length }} {{ "producto" if productos.length == 1 else "productos" }}</p>
+    </header>
+
+    <section class="categoria-listado" aria-label="Productos">
+      <!-- Los títulos de las tarjetas son h2 porque van justo debajo del h1 -->
+      <ul class="productos">
+        {%- for producto in productos %}
+{{ tarjeta(producto, "h2") }}
+        {%- endfor %}
+      </ul>
+    </section>

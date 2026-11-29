@@ -3,10 +3,11 @@
   "private": true,
   "description": "DIAMOND LUXURY STORE: tienda estática generada con Eleventy y probada con Playwright.",
   "scripts": {
-    "start": "eleventy --serve",
-    "build": "eleventy",
-    "test": "eleventy --quiet && playwright test",
-    "test:ver": "eleventy --quiet && playwright test --ui"
+    "start": "npm run limpiar && eleventy --serve",
+    "build": "npm run limpiar && eleventy",
+    "limpiar": "node -e \"require('fs').rmSync('_site', { recursive: true, force: true })\"",
+    "test": "npm run build -- --quiet && playwright test",
+    "test:ver": "npm run build -- --quiet && playwright test --ui"
   },
   "devDependencies": {
     "@11ty/eleventy": "3.1.8",

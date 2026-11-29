@@ -1,0 +1,96 @@
+---
+# PLANTILLA DE FICHA DE PRODUCTO
+# Este único archivo genera una página por cada producto de
+# src/_data/catalogo.js: producto-bolso-siena.html, producto-reloj-clasico.html...
+pagination:
+  data: catalogo.productos
+  size: 1
+  alias: producto
+permalink: "producto-{{ producto.id }}.html"
+layout: base.njk
+mainClase: "contenedor"
+eleventyComputed:
+  titulo: "{{ producto.nombre }} · {{ producto.marca }} | DIAMOND LUXURY STORE"
+  descripcion: "{{ producto.nombre }} de {{ producto.marca }}. {{ producto.resumen }}."
+---
+{%- set categoria = catalogo.categorias | buscarCategoria(producto.categoria) %}
+    <nav class="migas" aria-label="Ruta de navegación">
+      <ol>
+        <li><a href="index.html">Inicio</a></li>
+        <li><a href="{{ categoria.id }}.html">{{ categoria.nombre }}</a></li>
+        <li aria-current="page">{{ producto.nombre }}</li>
+      </ol>
+    </nav>
+
+    <article class="ficha">
+
+      <!-- Columna 1: imagen -->
+      <div class="ficha__imagen">
+        <img src="{{ producto.imagen }}" alt="{{ producto.nombre }} de {{ producto.marca }}" width="200" height="200">
+      </div>
+
+      <!-- Columna 2: datos y compra -->
+      <div class="ficha__datos">
+        <p class="etiqueta">{{ producto.marca }}</p>
+        <h1 class="ficha__nombre">{{ producto.nombre }}</h1>
+        <p class="ficha__precio">{{ producto.precio | precio }}</p>
+        <p class="ficha__resumen">{{ producto.resumen }}</p>
+
+        <!--
+          js/carrito.js intercepta el envío de este formulario, lo
+          agrega al carrito y muestra el mensaje de abajo. El campo
+          oculto "id" dice qué producto se está agregando.
+        -->
+        <form class="ficha__compra" action="carrito.html" method="get" data-form-compra>
+          <input type="hidden" name="id" value="{{ producto.id }}">
+
+          {%- if producto.tallas.length %}
+          {%- set agotadas = producto.agotadas or [] %}
+
+          <!--
+            SELECTOR DE TALLA
+            - Todos los radios tienen el mismo name="talla": solo se marca uno.
+            - "required" en el primero: el navegador pide elegir una talla.
+            - "disabled" marca una talla agotada.
+          -->
+          <fieldset class="tallas" aria-describedby="tallas-ayuda">
+            <legend>Elige tu talla</legend>
+            <div class="tallas__opciones">
+              {%- for talla in producto.tallas %}
+              {%- set agotada = talla in agotadas %}
+              <input type="radio" id="talla-{{ talla }}" name="talla" value="{{ talla }}"{% if loop.first %} required{% endif %}{% if agotada %} disabled{% endif %}>
+              <label for="talla-{{ talla }}">{{ talla }}{% if agotada %}<span class="visualmente-oculto"> (agotada)</span>{% endif %}</label>
+              {%- endfor %}
+            </div>
+            <p class="tallas__ayuda" id="tallas-ayuda">{{ producto | ayudaTallas(catalogo.notasTallas) }}</p>
+          </fieldset>
+          {%- endif %}
+
+          <button class="boton boton--ancho" type="submit">Agregar al carrito</button>
+
+          <!-- role="status": el lector de pantalla lee este mensaje cuando cambia -->
+          <p class="ficha__mensaje" role="status" data-mensaje-carrito></p>
+        </form>
+
+        <div class="ficha__info">
+          <details open>
+            <summary>Descripción</summary>
+            <p>{{ producto.descripcion }}</p>
+          </details>
+          <details>
+            <summary>Materiales y cuidado</summary>
+            <ul>
+              {%- for material in producto.materiales %}
+              <li>{{ material }}</li>
+              {%- endfor %}
+            </ul>
+          </details>
+          <details>
+            <summary>Envíos y cambios</summary>
+            <p>Envío gratis desde $300.000. Tienes 30 días para cambiar la talla
+               sin costo.</p>
+          </details>
+        </div>
+      </div>
+
+    </article>

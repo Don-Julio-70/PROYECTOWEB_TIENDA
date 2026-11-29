@@ -1,13 +1,8 @@
 {#-
   CABECERA: se escribe UNA sola vez y aparece en todas las páginas.
-  Para agregar una sección al menú, agrega una línea a "secciones":
-  [archivo sin .html, texto que se ve].
+  El menú se arma con las categorías de src/_data/catalogo.js:
+  si agregas una categoría allá, aparece aquí y se crea su página.
 -#}
-{%- set secciones = [
-  ["ropa", "Ropa"],
-  ["zapatos", "Zapatos"],
-  ["accesorios", "Accesorios"]
-] -%}
 <header class="cabecera">
     <div class="contenedor cabecera__interior">
       <a class="logo" href="index.html">
@@ -16,9 +11,9 @@
       </a>
       <nav class="menu" aria-label="Principal">
         <ul>
-          {%- for archivo, texto in secciones %}
+          {%- for categoria in catalogo.categorias %}
           {#- aria-current marca la sección en la que estamos #}
-          <li><a href="{{ archivo }}.html"{% if seccion == archivo %} aria-current="page"{% endif %}>{{ texto }}</a></li>
+          <li><a href="{{ categoria.id }}.html"{% if seccion == categoria.id %} aria-current="page"{% endif %}>{{ categoria.nombre }}</a></li>
           {%- endfor %}
         </ul>
       </nav>
