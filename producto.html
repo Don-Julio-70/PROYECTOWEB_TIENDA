@@ -3,16 +3,19 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Zapatillas Aurora · Nórdika | DIAMOND LUXURY STORE</title>
-  <meta name="description" content="Zapatillas Aurora de Nórdika en cuero blanco. Tallas 36 a 43.">
+  <!-- js/tienda.js cambia este título por el nombre del producto -->
+  <title>Producto | DIAMOND LUXURY STORE</title>
+  <meta name="description" content="Ficha de producto de DIAMOND LUXURY STORE.">
   <link rel="icon" href="img/logo.svg" type="image/svg+xml">
   <link rel="stylesheet" href="css/estilos.css">
+  <script src="js/productos.js" defer></script>
+  <script src="js/tienda.js" defer></script>
 </head>
 <body>
 
   <a class="saltar" href="#contenido">Saltar al contenido</a>
 
-  <!-- ================= CABECERA (igual en las 3 páginas) ================= -->
+  <!-- ================= CABECERA (igual en todas las páginas) ================= -->
   <header class="cabecera">
     <div class="contenedor cabecera__interior">
       <a class="logo" href="index.html">
@@ -31,100 +34,88 @@
 
   <main id="contenido" class="contenedor">
 
-    <nav class="migas" aria-label="Ruta de navegación">
-      <ol>
-        <li><a href="index.html">Inicio</a></li>
-        <li><a href="zapatos.html">Zapatos</a></li>
-        <li aria-current="page">Zapatillas Aurora</li>
-      </ol>
-    </nav>
+    <!--
+      PLANTILLA DE FICHA
+      Esta página sirve para TODOS los productos. La dirección dice
+      cuál mostrar: producto.html?id=bolso-siena
+      js/tienda.js busca ese id en js/productos.js y llena los
+      elementos que tienen atributos data-ficha-...
+      Todo empieza oculto (hidden) y se muestra cuando ya está lleno,
+      así no se ve una ficha vacía mientras carga.
+    -->
+    <div data-ficha hidden>
 
-    <article class="ficha">
+      <nav class="migas" aria-label="Ruta de navegación">
+        <ol>
+          <li><a href="index.html">Inicio</a></li>
+          <li><a href="#" data-ficha-categoria></a></li>
+          <li aria-current="page" data-ficha-migas-nombre></li>
+        </ol>
+      </nav>
 
-      <!-- Columna 1: imagen -->
-      <div class="ficha__imagen">
-        <img src="img/zapatilla.svg" alt="Zapatillas Aurora de Nórdika, vista lateral"
-             width="200" height="200">
-      </div>
+      <article class="ficha">
 
-      <!-- Columna 2: datos y compra -->
-      <div class="ficha__datos">
-        <p class="etiqueta">Nórdika</p>
-        <h1 class="ficha__nombre">Zapatillas Aurora</h1>
-        <p class="ficha__precio">$389.900</p>
-        <p class="ficha__resumen">Cuero blanco · Suela de goma · Plantilla acolchada</p>
-
-        <!--
-          SELECTOR DE TALLA
-          - Todos los radios tienen el mismo name="talla": así solo se
-            puede marcar uno.
-          - "required" en el primero hace que el navegador pida elegir
-            una talla antes de enviar el formulario.
-          - "disabled" marca una talla agotada.
-          AVISO: sin JavaScript ni servidor, el botón no agrega nada a un
-          carrito. Al enviar, el navegador solo recarga esta página con
-          la talla en la dirección (ej. producto.html?talla=40).
-        -->
-        <form class="ficha__compra" action="producto.html" method="get">
-          <!-- aria-describedby: el lector de pantalla lee también la ayuda de abajo -->
-          <fieldset class="tallas" aria-describedby="tallas-ayuda">
-            <legend>Elige tu talla</legend>
-            <div class="tallas__opciones">
-              <input type="radio" id="talla-36" name="talla" value="36" required>
-              <label for="talla-36">36</label>
-
-              <input type="radio" id="talla-37" name="talla" value="37">
-              <label for="talla-37">37</label>
-
-              <input type="radio" id="talla-38" name="talla" value="38" disabled>
-              <label for="talla-38">38<span class="visualmente-oculto"> (agotada)</span></label>
-
-              <input type="radio" id="talla-39" name="talla" value="39">
-              <label for="talla-39">39</label>
-
-              <input type="radio" id="talla-40" name="talla" value="40">
-              <label for="talla-40">40</label>
-
-              <input type="radio" id="talla-41" name="talla" value="41">
-              <label for="talla-41">41</label>
-
-              <input type="radio" id="talla-42" name="talla" value="42">
-              <label for="talla-42">42</label>
-
-              <input type="radio" id="talla-43" name="talla" value="43">
-              <label for="talla-43">43</label>
-            </div>
-            <p class="tallas__ayuda" id="tallas-ayuda">Numeración europea (EU). La talla 38 está agotada.</p>
-          </fieldset>
-
-          <button class="boton boton--ancho" type="submit">Agregar al carrito</button>
-        </form>
-
-        <!-- <details> crea secciones que se abren y cierran, sin JavaScript -->
-        <div class="ficha__info">
-          <details open>
-            <summary>Descripción</summary>
-            <p>Zapatillas de perfil bajo hechas en cuero liso, con costuras a la vista
-               y suela de goma cosida. Combinan con jeans, pantalón de lino o vestido.</p>
-          </details>
-          <details>
-            <summary>Materiales y cuidado</summary>
-            <ul>
-              <li>Exterior: cuero de vaca</li>
-              <li>Forro: textil transpirable</li>
-              <li>Suela: goma natural</li>
-              <li>Limpiar con un paño húmedo. No lavar en lavadora.</li>
-            </ul>
-          </details>
-          <details>
-            <summary>Envíos y cambios</summary>
-            <p>Envío gratis desde $300.000. Tienes 30 días para cambiar la talla
-               sin costo.</p>
-          </details>
+        <!-- Columna 1: imagen -->
+        <div class="ficha__imagen">
+          <img src="img/logo.svg" alt="" width="200" height="200" data-ficha-imagen>
         </div>
-      </div>
 
-    </article>
+        <!-- Columna 2: datos y compra -->
+        <div class="ficha__datos">
+          <p class="etiqueta" data-ficha-marca></p>
+          <h1 class="ficha__nombre" data-ficha-nombre></h1>
+          <p class="ficha__precio" data-ficha-precio></p>
+          <p class="ficha__resumen" data-ficha-resumen></p>
+
+          <!--
+            AVISO: el carrito todavía no existe (llega en el próximo PR).
+            Por ahora, al enviar, el navegador solo recarga la página
+            con la talla en la dirección. El campo oculto "id" sirve
+            para no perder qué producto se estaba viendo.
+          -->
+          <form class="ficha__compra" action="producto.html" method="get">
+            <input type="hidden" name="id" data-ficha-id>
+
+            <!-- Si el producto no tiene tallas, js/tienda.js oculta este bloque -->
+            <fieldset class="tallas" aria-describedby="tallas-ayuda" data-tallas>
+              <legend>Elige tu talla</legend>
+              <div class="tallas__opciones" data-tallas-opciones></div>
+              <p class="tallas__ayuda" id="tallas-ayuda" data-tallas-ayuda></p>
+            </fieldset>
+
+            <button class="boton boton--ancho" type="submit">Agregar al carrito</button>
+          </form>
+
+          <div class="ficha__info">
+            <details open>
+              <summary>Descripción</summary>
+              <p data-ficha-descripcion></p>
+            </details>
+            <details>
+              <summary>Materiales y cuidado</summary>
+              <ul data-ficha-materiales></ul>
+            </details>
+            <details>
+              <summary>Envíos y cambios</summary>
+              <p>Envío gratis desde $300.000. Tienes 30 días para cambiar la talla
+                 sin costo.</p>
+            </details>
+          </div>
+        </div>
+
+      </article>
+    </div>
+
+    <!-- Se muestra si el id de la dirección no existe en js/productos.js -->
+    <section class="aviso-pagina" data-no-encontrado hidden>
+      <h1>Producto no encontrado</h1>
+      <p>Puede que el enlace esté mal escrito o que el producto ya no esté disponible.</p>
+      <a class="boton" href="index.html">Volver al inicio</a>
+    </section>
+
+    <noscript>
+      <p class="aviso">Para ver este producto necesitas activar JavaScript en tu navegador.</p>
+    </noscript>
 
   </main>
 

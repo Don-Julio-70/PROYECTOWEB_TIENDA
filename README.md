@@ -46,15 +46,31 @@ navegador y recarga (`F5`) cada vez que guardes un cambio.
 | `ropa.html` | Categoría Ropa |
 | `zapatos.html` | Categoría Zapatos |
 | `accesorios.html` | Categoría Accesorios |
-| `producto.html` | Ficha de las Zapatillas Aurora con el selector de talla |
+| `producto.html` | Plantilla de ficha: muestra el producto que diga la dirección, por ejemplo `producto.html?id=bolso-siena` |
+| `js/productos.js` | **Los datos de todos los productos.** Es el único lugar donde se escriben |
+| `js/tienda.js` | Arma las tarjetas, los listados y la ficha a partir de los datos |
 | `css/estilos.css` | Todos los estilos, divididos en 11 secciones con un índice al inicio |
 | `img/*.svg` | Logo e ilustraciones de relleno. Cámbialas por fotos reales |
 
+### Cómo agregar o cambiar un producto
+
+1. Abre `js/productos.js`.
+2. Para cambiar un precio, un nombre o las tallas, edita ese producto y guarda.
+3. Para agregar uno, copia un producto de la misma categoría, pégalo en su grupo y
+   cambia los datos. El `id` debe ser único, sin espacios ni tildes.
+4. Recarga el navegador: el producto aparece solo en su categoría (y en la portada si
+   tiene `destacado: true`), con su ficha.
+
+Si algo no aparece, abre la consola del navegador (`F12` → pestaña **Console**): ahí se ve
+el error. Lo más común es que falte una coma entre productos o una comilla.
+
 ### Límites conocidos (es una demo)
 
-- El botón **Agregar al carrito** no guarda nada: hace falta JavaScript o un servidor.
-- Solo existe la ficha de las Zapatillas Aurora. Es la única tarjeta de producto que es
-  enlace; las demás se activarán cuando tengan su propia ficha.
+- El botón **Agregar al carrito** todavía no guarda nada. El carrito llega en la
+  siguiente etapa.
+- Los productos se muestran con JavaScript. Si está desactivado, las páginas muestran un
+  aviso en vez de los productos, y los buscadores como Google los ven peor que si
+  estuvieran escritos en el HTML.
 - La cabecera y el pie de página están copiados en cada página. Si cambias el menú,
   cámbialo en todos los archivos `.html`.
 - Las marcas (Nórdika, Casa Ferro, Vellani, Costa Alba, Horalia) son inventadas.

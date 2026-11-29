@@ -67,6 +67,14 @@ body {
   line-height: 1.6;
   color: var(--color-texto);
   background-color: var(--color-fondo);
+  /* Si la página es corta, el pie igual queda al fondo de la pantalla */
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+main {
+  flex: 1;
 }
 
 /* Las imágenes nunca se salen de su contenedor */
@@ -91,6 +99,12 @@ p {
 
 a {
   color: inherit;
+}
+
+/* El atributo hidden debe ocultar siempre, aunque otra regla
+   le ponga display: grid o flex al mismo elemento */
+[hidden] {
+  display: none !important;
 }
 
 /* Contorno visible cuando se navega con el teclado */
@@ -152,6 +166,25 @@ a {
 .seccion__titulo {
   font-size: 1.75rem;
   text-align: center;
+  margin-bottom: var(--espacio-l);
+}
+
+/* Mensaje de aviso (por ejemplo, cuando JavaScript está desactivado) */
+.aviso {
+  padding: var(--espacio-m);
+  text-align: center;
+  background-color: var(--color-crema);
+  border-radius: var(--radio);
+}
+
+/* Página de aviso completa (producto no encontrado) */
+.aviso-pagina {
+  padding-block: var(--espacio-xl);
+  text-align: center;
+}
+
+.aviso-pagina p {
+  color: var(--color-texto-suave);
   margin-bottom: var(--espacio-l);
 }
 
