@@ -2,7 +2,9 @@
 const path = require("path");
 const { pathToFileURL } = require("url");
 
-const RAIZ = path.join(__dirname, "..");
+// Las pruebas revisan el sitio YA GENERADO por Eleventy (carpeta _site),
+// que es exactamente lo que se publica. "npm test" lo genera antes de probar.
+const RAIZ = path.join(__dirname, "..", "_site");
 
 // "zapatos.html" → dirección file:// de ese archivo, igual que al abrirlo con doble clic.
 // La parte después de "?" (por ejemplo ?id=bolso-siena) se agrega aparte:

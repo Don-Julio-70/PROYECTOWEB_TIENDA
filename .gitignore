@@ -4,3 +4,6 @@ node_modules/
 # Resultados que genera Playwright al correr las pruebas
 test-results/
 playwright-report/
+
+# Sitio generado por Eleventy (se vuelve a crear con "npm run build")
+_site/

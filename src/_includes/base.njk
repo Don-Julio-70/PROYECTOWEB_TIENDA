@@ -1,0 +1,49 @@
+{#-
+  PLANTILLA BASE: el esqueleto que comparten TODAS las páginas.
+  Cada página (src/*.html) solo escribe lo que va dentro de <main>
+  y, arriba, entre las líneas ---, sus datos:
+
+    titulo          Texto de la pestaña del navegador
+    descripcion     Resumen para Google
+    seccion         "ropa", "zapatos", "accesorios" o "carrito":
+                    marca en la cabecera dónde estamos
+    noIndexar       true para que Google no muestre la página
+    mainClase       Clase del <main> (por ejemplo "contenedor")
+    mainAtributos   Atributos extra del <main> (por ejemplo data-...)
+
+  {{ algo }}        escribe el valor de "algo"
+  {% if %}...       decide si se escribe un bloque o no
+  {% include %}     pega aquí otro archivo de src/_includes/
+-#}
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ titulo }}</title>
+  <meta name="description" content="{{ descripcion }}">
+  {%- if noIndexar %}
+  <meta name="robots" content="noindex">
+  {%- endif %}
+  <link rel="icon" href="img/logo.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/estilos.css">
+  <!-- "defer": el script se descarga ya, pero se ejecuta cuando el HTML terminó de cargar.
+       El orden importa: primero los datos, después la lógica que los usa. -->
+  <script src="js/productos.js" defer></script>
+  <script src="js/tienda.js" defer></script>
+  <script src="js/carrito.js" defer></script>
+</head>
+<body>
+
+  <a class="saltar" href="#contenido">Saltar al contenido</a>
+
+  {% include "cabecera.njk" %}
+
+  <main id="contenido"{% if mainClase %} class="{{ mainClase }}"{% endif %}{% if mainAtributos %} {{ mainAtributos }}{% endif %}>
+{{ content | safe }}
+  </main>
+
+  {% include "pie.njk" %}
+
+</body>
+</html>

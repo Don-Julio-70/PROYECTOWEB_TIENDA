@@ -1,0 +1,28 @@
+---
+titulo: "Ropa | DIAMOND LUXURY STORE"
+descripcion: "Camisas, pantalones, chaquetas, vestidos y suéteres de marcas seleccionadas."
+seccion: "ropa"
+mainClase: "contenedor"
+layout: base.njk
+---
+
+    <nav class="migas" aria-label="Ruta de navegación">
+      <ol>
+        <li><a href="index.html">Inicio</a></li>
+        <li aria-current="page">Ropa</li>
+      </ol>
+    </nav>
+
+    <header class="categoria-encabezado">
+      <h1>Ropa</h1>
+      <p data-contador></p>
+    </header>
+
+    <section class="categoria-listado" aria-label="Productos">
+      <!-- js/tienda.js llena esta lista con los productos de la categoría "ropa" -->
+      <ul class="productos" data-categoria="ropa"></ul>
+      <noscript>
+        <p class="aviso">Para ver los productos necesitas activar JavaScript en tu navegador.</p>
+      </noscript>
+    </section>
+
