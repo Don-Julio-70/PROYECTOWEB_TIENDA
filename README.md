@@ -84,6 +84,7 @@ publica los archivos sin generar y el sitio se ve roto.
 | `src/sitemap.njk` | Genera `sitemap.xml`, la lista de páginas públicas para Google |
 | `src/productos-navegador.njk` | Genera `js/productos.js`, los datos que usa el carrito en el navegador |
 | `src/js/carrito.js` | Agregar, cambiar cantidad y quitar productos; contador de la cabecera |
+| `src/js/filtros.js` | Ordenar y filtrar productos en las páginas de categoría |
 | `src/css/estilos.css` | Todos los estilos, divididos en secciones con un índice al inicio |
 | `src/img/*.svg` | Logo e ilustraciones de relleno. Cámbialas por fotos reales |
 | `src/img/compartir.png` | Imagen que aparece al compartir un enlace de la tienda (1200 × 630) |
@@ -184,6 +185,19 @@ Google tarda días o semanas en mostrar páginas nuevas.
 
 **Si algún día usas un dominio propio,** cambia `url` en `src/_data/sitio.js` y todas las
 direcciones se actualizan.
+
+### Ordenar y filtrar
+
+En cada categoría hay una barra para **ordenar** (por precio o nombre) y filtrar por
+**marca** y por **talla disponible** (las tallas agotadas no cuentan).
+
+- Las opciones de marca y talla salen solas del catálogo: no hay que escribirlas.
+- El filtro de talla solo aparece si al menos 2 productos de la categoría tienen tallas
+  (en Accesorios solo el cinturón tiene, así que no aparece).
+- Los filtros quedan en la dirección de la página, por ejemplo
+  `zapatos.html?marca=Vellani&orden=precio-asc`: se conservan al recargar y se pueden
+  compartir.
+- Sin JavaScript la barra no aparece y se ven todos los productos.
 
 ### Cómo funciona el carrito
 

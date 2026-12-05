@@ -17,6 +17,8 @@ eleventyComputed:
   titulo: "{{ categoria.nombre }} | DIAMOND LUXURY STORE"
   descripcion: "{{ categoria.descripcion }}"
   seccion: "{{ categoria.id }}"
+# Carga js/filtros.js (ver base.njk)
+filtros: true
 ---
 {%- from "tarjeta.njk" import tarjeta -%}
 {%- set productos = catalogo.productos | deCategoria(categoria.id) %}
@@ -33,13 +35,64 @@ eleventyComputed:
       <p>{{ productos.length }} {{ "producto" if productos.length == 1 else "productos" }}</p>
     </header>
 
+    {#- El filtro de talla solo tiene sentido si varios productos tienen tallas #}
+    {%- set conTallas = productos | contarConTallas %}
+    {%- set tallas = productos | tallasDe %}
+
+    <!--
+      FILTROS Y ORDEN
+      Empiezan ocultos (hidden): js/filtros.js los muestra. Así, si no hay
+      JavaScript, nadie ve controles que no funcionan, y la lista completa
+      de productos sigue a la vista.
+    -->
+    <form class="filtros" aria-label="Ordenar y filtrar productos" data-filtros hidden>
+      <div class="filtros__campo">
+        <label for="filtro-orden">Ordenar por</label>
+        <select id="filtro-orden" name="orden">
+          <option value="">Recomendados</option>
+          <option value="precio-asc">Menor precio</option>
+          <option value="precio-desc">Mayor precio</option>
+          <option value="nombre">Nombre (A–Z)</option>
+        </select>
+      </div>
+      <div class="filtros__campo">
+        <label for="filtro-marca">Marca</label>
+        <select id="filtro-marca" name="marca">
+          <option value="">Todas</option>
+          {%- for marca in productos | marcasDe %}
+          <option value="{{ marca }}">{{ marca }}</option>
+          {%- endfor %}
+        </select>
+      </div>
+      {%- if conTallas >= 2 and tallas.length %}
+      <div class="filtros__campo">
+        <label for="filtro-talla">Talla disponible</label>
+        <select id="filtro-talla" name="talla">
+          <option value="">Todas</option>
+          {%- for talla in tallas %}
+          <option value="{{ talla }}">{{ talla }}</option>
+          {%- endfor %}
+        </select>
+      </div>
+      {%- endif %}
+      <button class="filtros__limpiar" type="button" data-filtros-limpiar hidden>Quitar filtros</button>
+    </form>
+
+    <!-- role="status": el lector de pantalla anuncia cuántos productos quedan -->
+    <p class="filtros__resultado" role="status" data-filtros-resultado></p>
+
     <section class="categoria-listado" aria-label="Productos">
       <!-- Los títulos de las tarjetas son h2 porque van justo debajo del h1.
            La primera imagen se pide con prioridad (es lo primero que se ve);
            desde la cuarta, solo cuando la persona baja hasta ellas. -->
-      <ul class="productos">
+      <ul class="productos" data-filtros-lista>
         {%- for producto in productos %}
 {{ tarjeta(producto, "h2", "alta" if loop.first else ("tarde" if loop.index > 3 else "")) }}
         {%- endfor %}
       </ul>
+
+      <div class="aviso" data-filtros-vacio hidden>
+        <p>Ningún producto coincide con los filtros elegidos.</p>
+        <button class="boton" type="button" data-filtros-limpiar>Quitar filtros</button>
+      </div>
     </section>

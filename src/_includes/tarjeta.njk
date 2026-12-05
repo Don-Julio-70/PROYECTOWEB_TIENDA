@@ -15,7 +15,8 @@
          sin valor → normal
 -#}
 {% macro tarjeta(producto, nivel, carga) %}
-        <li class="producto-tarjeta">
+        {#- Los data-... los usa js/filtros.js para filtrar y ordenar #}
+        <li class="producto-tarjeta" data-marca="{{ producto.marca }}" data-precio="{{ producto.precio }}" data-nombre="{{ producto.nombre }}" data-tallas="{{ producto | tallasDisponibles | join('|') }}">
           <a href="producto-{{ producto.id }}.html">
             <img src="{{ producto.imagen }}" alt="" width="200" height="200"
                  {%- if carga == "alta" %} fetchpriority="high"{% elif carga == "tarde" %} loading="lazy"{% endif %}>

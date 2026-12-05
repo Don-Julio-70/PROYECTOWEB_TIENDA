@@ -45,6 +45,37 @@ module.exports = function (eleventyConfig) {
     return ayuda.trim();
   });
 
+  /* ---------- Filtros para la barra de "Ordenar / Marca / Talla" ---------- */
+
+  // Tallas de un producto que NO están agotadas
+  const tallasDisponibles = (producto) =>
+    producto.tallas.filter((talla) => !(producto.agotadas || []).includes(talla));
+  eleventyConfig.addFilter("tallasDisponibles", tallasDisponibles);
+
+  // Cuántos productos de una lista tienen tallas
+  eleventyConfig.addFilter("contarConTallas", (productos) =>
+    productos.filter((producto) => producto.tallas.length > 0).length);
+
+  // Marcas de una lista de productos, sin repetir y en orden alfabético
+  eleventyConfig.addFilter("marcasDe", (productos) =>
+    [...new Set(productos.map((producto) => producto.marca))]
+      .sort((a, b) => a.localeCompare(b, "es")));
+
+  // Tallas disponibles en una lista de productos, sin repetir y en un
+  // orden lógico: primero letras (XS, S, M, L, XL, XXL), luego números
+  const ORDEN_LETRAS = ["XS", "S", "M", "L", "XL", "XXL"];
+  eleventyConfig.addFilter("tallasDe", (productos) =>
+    [...new Set(productos.flatMap(tallasDisponibles))].sort((a, b) => {
+      const letraA = ORDEN_LETRAS.indexOf(a);
+      const letraB = ORDEN_LETRAS.indexOf(b);
+      if (letraA !== -1 || letraB !== -1) {
+        if (letraA === -1) return 1;
+        if (letraB === -1) return -1;
+        return letraA - letraB;
+      }
+      return Number(a) - Number(b);
+    }));
+
   /* ---------- Filtros para Google y redes sociales ---------- */
 
   // "/ropa.html" o "img/compartir.png" → dirección completa con https://
