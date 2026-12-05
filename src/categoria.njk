@@ -34,10 +34,12 @@ eleventyComputed:
     </header>
 
     <section class="categoria-listado" aria-label="Productos">
-      <!-- Los títulos de las tarjetas son h2 porque van justo debajo del h1 -->
+      <!-- Los títulos de las tarjetas son h2 porque van justo debajo del h1.
+           La primera imagen se pide con prioridad (es lo primero que se ve);
+           desde la cuarta, solo cuando la persona baja hasta ellas. -->
       <ul class="productos">
         {%- for producto in productos %}
-{{ tarjeta(producto, "h2") }}
+{{ tarjeta(producto, "h2", "alta" if loop.first else ("tarde" if loop.index > 3 else "")) }}
         {%- endfor %}
       </ul>
     </section>

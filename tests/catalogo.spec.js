@@ -91,3 +91,32 @@ test("existe la página 404", async ({ page }) => {
   await expect(page.locator("h1")).toHaveText("Página no encontrada");
   await expect(page.locator(".aviso-pagina a")).toHaveAttribute("href", "index.html");
 });
+
+test("las imágenes principales se piden primero y las de abajo después", async ({ page }) => {
+  // Categoría: la primera con prioridad; desde la cuarta, carga diferida
+  await page.goto(url("zapatos.html"));
+  const imagenes = page.locator(".producto-tarjeta img");
+  await expect(imagenes.first()).toHaveAttribute("fetchpriority", "high");
+  await expect(imagenes.nth(1)).not.toHaveAttribute("loading", "lazy");
+  await expect(imagenes.nth(2)).not.toHaveAttribute("loading", "lazy");
+  await expect(imagenes.nth(3)).toHaveAttribute("loading", "lazy");
+
+  // Ficha: la foto del producto es lo principal
+  await page.goto(url("producto-bolso-siena.html"));
+  await expect(page.locator(".ficha__imagen img")).toHaveAttribute("fetchpriority", "high");
+
+  // Portada: la primera categoría con prioridad; los destacados, abajo, diferidos
+  await page.goto(url("index.html"));
+  await expect(page.locator(".categoria-tarjeta img").first()).toHaveAttribute("fetchpriority", "high");
+  const destacados = page.locator(".productos--destacados img");
+  const total = await destacados.count();
+  for (let i = 0; i < total; i++) {
+    await expect(destacados.nth(i)).toHaveAttribute("loading", "lazy");
+  }
+
+  // Ninguna imagen puede ser a la vez prioritaria y diferida
+  for (const archivo of ["index.html", "zapatos.html", "producto-bolso-siena.html"]) {
+    await page.goto(url(archivo));
+    await expect(page.locator('img[fetchpriority="high"][loading="lazy"]'), archivo).toHaveCount(0);
+  }
+});

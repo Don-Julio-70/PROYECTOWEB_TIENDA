@@ -23,7 +23,7 @@ layout: base.njk
           <li>
             <a class="categoria-tarjeta" href="ropa.html">
               <!-- alt vacío: la imagen es decorativa, el título ya dice qué es -->
-              <img src="img/camisa.svg" alt="" width="200" height="200">
+              <img src="img/camisa.svg" alt="" width="200" height="200" fetchpriority="high">
               <h3>Ropa</h3>
               <span>Ver más →</span>
             </a>
@@ -53,7 +53,7 @@ layout: base.njk
         <!-- Productos con "destacado: true" en src/_data/catalogo.js -->
         <ul class="productos productos--destacados">
           {%- for producto in catalogo.productos | selectattr("destacado") %}
-{{ tarjeta(producto, "h3") }}
+{{ tarjeta(producto, "h3", "tarde") }}
           {%- endfor %}
         </ul>
       </div>

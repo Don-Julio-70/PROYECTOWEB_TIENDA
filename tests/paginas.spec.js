@@ -46,10 +46,11 @@ for (const pagina of PAGINAS) {
 
     test("no se desborda a lo ancho", async ({ page }) => {
       await page.goto(url(pagina));
-      const { ancho, contenido } = await page.evaluate(() => ({
-        ancho: window.innerWidth,
-        contenido: document.documentElement.scrollWidth
-      }));
+      // Se compara con el ancho de la PANTALLA, no con window.innerWidth:
+      // un celular se aleja para mostrar una página demasiado ancha, y
+      // entonces innerWidth crece junto con ella y el desborde no se ve.
+      const ancho = page.viewportSize().width;
+      const contenido = await page.evaluate(() => document.documentElement.scrollWidth);
       expect(contenido).toBeLessThanOrEqual(ancho);
     });
   });
@@ -70,5 +71,47 @@ test("sin JavaScript, el carrito muestra un aviso", async ({ browser }) => {
   const page = await contexto.newPage();
   await page.goto(url("carrito.html"));
   await expect(page.locator(".aviso")).toContainText("activar JavaScript");
+  await contexto.close();
+});
+
+// Muchas personas agrandan la letra del celular. Con la letra al 200 %,
+// nada debe salirse de la pantalla (criterio 1.4.4 de accesibilidad WCAG).
+for (const pagina of PAGINAS) {
+  test(`${pagina}: con la letra al 200 % no se desborda`, async ({ page }, info) => {
+    test.skip(info.project.name !== "celular", "Se revisa en tamaño celular");
+    await page.goto(url(pagina));
+    if (pagina === "carrito.html") {
+      await page.evaluate(() => localStorage.setItem("dls-carrito", JSON.stringify([{ id: "chaqueta-montana", talla: "M", cantidad: 2 }])));
+      await page.reload();
+    }
+    await page.addStyleTag({ content: "html { font-size: 200% !important; }" });
+    const ancho = page.viewportSize().width;   // ancho de la pantalla (ver "no se desborda a lo ancho")
+    const { contenido, salidos } = await page.evaluate((ancho) => ({
+      contenido: document.documentElement.scrollWidth,
+      salidos: [...document.querySelectorAll("body *")]
+        .filter((e) => e.getBoundingClientRect().right > ancho + 1 && getComputedStyle(e).position !== "absolute")
+        .map((e) => e.tagName.toLowerCase() + (e.className ? "." + String(e.className).split(" ")[0] : ""))
+        .slice(0, 5)
+    }), ancho);
+    expect(contenido, `se salen: ${salidos.join(", ")}`).toBeLessThanOrEqual(ancho);
+  });
+}
+
+test("con la letra al 200 % la bolsa del carrito sigue al lado del logo", async ({ page }, info) => {
+  test.skip(info.project.name !== "celular");
+  await page.goto(url("index.html"));
+  await page.addStyleTag({ content: "html { font-size: 200% !important; }" });
+  const logo = await page.locator(".logo").boundingBox();
+  const carrito = await page.locator(".carrito-enlace").boundingBox();
+  // La bolsa empieza antes de que termine el logo (misma fila)
+  expect(carrito.y).toBeLessThan(logo.y + logo.height);
+});
+
+test("si la persona pidió movimiento reducido, no hay transiciones", async ({ browser }) => {
+  const contexto = await browser.newContext({ reducedMotion: "reduce" });
+  const page = await contexto.newPage();
+  await page.goto(url("index.html"));
+  const duracion = await page.locator(".boton").first().evaluate((e) => parseFloat(getComputedStyle(e).transitionDuration));
+  expect(duracion).toBeLessThan(0.001);
   await contexto.close();
 });

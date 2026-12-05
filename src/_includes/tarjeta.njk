@@ -7,11 +7,18 @@
 
   nivel: "h2" en las categorías (van bajo el h1)
          "h3" en la portada (van bajo el h2 "Destacados")
+
+  carga (opcional): cómo pide el navegador la imagen
+         "alta"  → primera imagen visible: se pide antes que las demás
+         "tarde" → imagen más abajo: se pide solo cuando la persona se
+                   acerca a ella (ahorra datos del celular)
+         sin valor → normal
 -#}
-{% macro tarjeta(producto, nivel) %}
+{% macro tarjeta(producto, nivel, carga) %}
         <li class="producto-tarjeta">
           <a href="producto-{{ producto.id }}.html">
-            <img src="{{ producto.imagen }}" alt="" width="200" height="200">
+            <img src="{{ producto.imagen }}" alt="" width="200" height="200"
+                 {%- if carga == "alta" %} fetchpriority="high"{% elif carga == "tarde" %} loading="lazy"{% endif %}>
             <p class="etiqueta">{{ producto.marca }}</p>
             <{{ nivel }} class="producto-tarjeta__nombre">{{ producto.nombre }}</{{ nivel }}>
             <p class="precio">{{ producto.precio | precio }}</p>
