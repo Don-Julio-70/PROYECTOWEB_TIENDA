@@ -108,6 +108,18 @@ a {
   display: none !important;
 }
 
+/* Movimiento reducido: si la persona lo activó en su sistema
+   (por ejemplo, porque las animaciones la marean), se quitan */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
 /* Contorno visible cuando se navega con el teclado */
 :focus-visible {
   outline: 2px solid var(--color-dorado-oscuro);
@@ -221,6 +233,8 @@ a {
 
 .cabecera__interior .logo {
   order: 1;
+  flex: 1 1 0;               /* ocupa el espacio que sobra, sin empujar la bolsa a otra fila */
+  min-width: 0;
 }
 
 .cabecera__interior .carrito-enlace {
@@ -242,14 +256,17 @@ a {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 44px;               /* 44px: tamaño mínimo cómodo para tocar */
-  height: 44px;
+  /* 2.75rem = 44px con la letra normal (tamaño mínimo cómodo para
+     tocar). En rem, el ícono crece si la persona agranda la letra,
+     y el número no lo tapa */
+  width: 2.75rem;
+  height: 2.75rem;
   border-bottom: 2px solid transparent;
 }
 
 .carrito-enlace img {
-  width: 24px;
-  height: 24px;
+  width: 1.5rem;             /* 24px con la letra normal */
+  height: 1.5rem;
 }
 
 .carrito-enlace[aria-current="page"] {
@@ -280,7 +297,8 @@ a {
   font-size: 0.9rem;         /* compacto para celulares de 320px */
   letter-spacing: 0.05em;
   text-decoration: none;
-  white-space: nowrap;
+  /* Sin "nowrap": si la persona agranda la letra del celular,
+     el nombre puede bajar a una segunda línea en vez de salirse */
 }
 
 .logo img {
@@ -290,7 +308,8 @@ a {
 
 .menu ul {
   display: flex;
-  gap: var(--espacio-l);
+  flex-wrap: wrap;           /* con letra grande, los enlaces bajan a otra fila */
+  gap: 0 var(--espacio-l);
   margin: 0;
   padding: 0;
   list-style: none;
@@ -716,7 +735,7 @@ a {
 
 .carrito {
   display: grid;
-  grid-template-columns: 1fr;
+  grid-template-columns: minmax(0, 1fr);  /* minmax(0, …): la columna puede ser más angosta que su contenido */
   gap: var(--espacio-l);
   padding-bottom: var(--espacio-xl);
 }
@@ -731,10 +750,17 @@ a {
 /* Una línea del carrito: imagen a la izquierda, datos a la derecha */
 .linea {
   display: grid;
-  grid-template-columns: 80px 1fr;
+  grid-template-columns: 80px minmax(0, 1fr);
   gap: var(--espacio-s) var(--espacio-m);
   padding-block: var(--espacio-m);
   border-bottom: 1px solid var(--color-borde);
+}
+
+/* min-width: 0 deja que la columna de datos se achique
+   (sin esto, un nombre largo empuja todo fuera de la pantalla) */
+.linea__datos,
+.linea__subtotal {
+  min-width: 0;
 }
 
 .linea__imagen {
@@ -841,13 +867,21 @@ a {
 
 .resumen__fila {
   display: flex;
+  flex-wrap: wrap;           /* con letra grande, el valor baja a otra línea */
   justify-content: space-between;
   gap: var(--espacio-m);
   padding-block: var(--espacio-s);
 }
 
+/* El texto de la izquierda se achica (partiéndose en líneas) hasta
+   8rem; solo si aun así no cabe, el valor baja a la línea siguiente */
+.resumen__fila dt {
+  flex: 1 1 0;
+  min-width: 8rem;
+}
+
 .resumen__fila dd {
-  margin: 0;
+  margin: 0 0 0 auto;        /* auto a la izquierda: siempre pegado a la derecha */
   text-align: right;
 }
 
@@ -956,13 +990,13 @@ a {
 
   /* Carrito: lista a la izquierda, resumen a la derecha */
   .carrito {
-    grid-template-columns: 1fr 20rem;
+    grid-template-columns: minmax(0, 1fr) 20rem;
     align-items: start;
     gap: var(--espacio-xl);
   }
 
   .linea {
-    grid-template-columns: 100px 1fr auto;
+    grid-template-columns: 100px minmax(0, 1fr) auto;
   }
 
   .linea__imagen {

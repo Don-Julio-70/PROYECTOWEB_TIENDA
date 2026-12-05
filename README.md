@@ -218,6 +218,10 @@ npm run test:ver
 todo pasó o roja si algo falló; en ese caso, entra a **Details** para ver qué prueba
 falló y por qué.
 
+Entre otras cosas, las pruebas revisan accesibilidad que las herramientas automáticas
+no cubren: que con la **letra del celular al 200 %** nada se salga de la pantalla y que,
+si la persona pidió **movimiento reducido** en su sistema, no haya animaciones.
+
 **Cuándo correrlas:** antes de subir cualquier cambio.
 
 ### Límites conocidos (es una demo)
