@@ -564,6 +564,69 @@ a {
   color: var(--color-texto-suave);
 }
 
+/* --- Barra de ordenar y filtrar (la muestra js/filtros.js) ---
+   auto-fit + minmax: caben tantos controles por fila como permita
+   el ancho, cada uno de al menos 9rem. En celular quedan de a dos. */
+.filtros {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(9rem, 1fr));
+  gap: var(--espacio-m);
+  align-items: end;
+  margin-bottom: var(--espacio-m);
+}
+
+.filtros__campo label {
+  display: block;
+  margin-bottom: 0.25rem;
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+.filtros select {
+  width: 100%;
+  min-height: 44px;          /* cómodo para tocar con el dedo */
+  padding: 0 var(--espacio-s);
+  font: inherit;
+  color: var(--color-texto);
+  background-color: var(--color-fondo);
+  border: 1px solid var(--color-borde);
+  border-radius: var(--radio);
+  cursor: pointer;
+}
+
+.filtros select:hover {
+  border-color: var(--color-negro);
+}
+
+/* Botón con aspecto de enlace, como "Quitar" en el carrito */
+.filtros__limpiar {
+  justify-self: start;
+  min-height: 44px;
+  padding: 0;
+  font: inherit;
+  font-size: 0.9rem;
+  color: var(--color-texto-suave);
+  text-decoration: underline;
+  background: none;
+  border: 0;
+  cursor: pointer;
+}
+
+.filtros__limpiar:hover {
+  color: var(--color-texto);
+}
+
+.filtros__resultado {
+  margin: 0 0 var(--espacio-m);
+  font-size: 0.9rem;
+  color: var(--color-texto-suave);
+}
+
+/* Vacío no ocupa espacio */
+.filtros__resultado:empty {
+  margin: 0;
+}
+
 .categoria-listado {
   padding-bottom: var(--espacio-xl);
 }

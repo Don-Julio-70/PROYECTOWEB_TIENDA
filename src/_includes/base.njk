@@ -11,6 +11,7 @@
                     (tampoco aparece en sitemap.xml)
     imagenCompartir Imagen PNG/JPG al compartir el enlace (opcional;
                     si no está, se usa la del sitio)
+    filtros         true para cargar js/filtros.js (páginas de categoría)
     mainClase       Clase del <main> (por ejemplo "contenedor")
     mainAtributos   Atributos extra del <main> (por ejemplo data-...)
 
@@ -61,6 +62,9 @@
        El orden importa: primero los datos, después la lógica que los usa. -->
   <script src="js/productos.js" defer></script>
   <script src="js/carrito.js" defer></script>
+  {%- if filtros %}
+  <script src="js/filtros.js" defer></script>
+  {%- endif %}
 </head>
 <body>
 
